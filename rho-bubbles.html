@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rho Bubbles – Bersih, Sehat, Alami</title>
+<style>
+:root{--bg:#f6faff;--card:#fff;--ink:#14183f;--mut:#5a6385;--navy:#1a1f5c;--sky:#aed4ff;--line:#dbe7f7;--ok:#2e8b3d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1030;--card:#171b45;--ink:#eaf1ff;--mut:#9fb0d8;--navy:#aed4ff;--sky:#26307a;--line:#2a3470;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:1000px;margin:auto;padding:0 14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+header .w{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:var(--navy);cursor:pointer}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--sky);display:grid;place-items:center;border-top:9px solid #1a1f5c;font-size:14px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;width:100%}
+.s{flex:1;min-width:150px}
+button{cursor:pointer;border:0;border-radius:10px;padding:8px 14px;background:var(--navy);color:var(--bg);font-weight:600}
+button.g{background:transparent;color:var(--navy);border:1px solid var(--line)}button.r{background:#c0392b;color:#fff}
+.hero{background:linear-gradient(135deg,var(--sky),var(--card));border-radius:18px;padding:22px;margin:14px 0}
+.hero h1{margin:0 0 4px;font-size:24px;color:var(--navy)}.hero p{margin:0;color:var(--mut)}
+.bd{display:inline-block;font-size:12px;border:1px solid var(--ok);color:var(--ok);border-radius:99px;padding:1px 9px;margin:8px 6px 0 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chips button{white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.p .im{height:110px;display:grid;place-items:center;font-size:44px;background:var(--sky)}
+.p .b{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}.p h3{margin:0;font-size:14px}
+.pr{font-weight:800;color:var(--navy)}.mut{color:var(--mut);font-size:12px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px #0004;padding:12px 18px;border-radius:99px}
+.dr{position:fixed;inset:0;background:#0006;z-index:10;display:flex;justify-content:flex-end}
+.dr>div{background:var(--card);width:min(400px,100%);padding:16px;overflow:auto}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line)}.tabs .on{background:var(--navy);color:var(--bg)}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+.big{font-size:22px;font-weight:800;color:var(--navy)}footer{text-align:center;color:var(--mut);font-size:12px;padding:24px 0 80px}
+</style></head><body>
+<div id="app"></div>
+<script>
+const KEY='rho_v1';
+const seed={
+ cfg:{name:'Rho Bubbles',tag:'Bersih, Sehat, Alami',wa:'628973124735',ig:'https://www.instagram.com/rhobubbles',email:'Rho.bubbles1@gmail.com',halal:'ID61110038782390126',pin:'rho2026'},
+ products:[
+  {id:1,n:'Sabun Natural Tamanu',c:'Sabun Batang',p:20000,s:12,e:'🧼',d:'Cold process, ±115 gr. Dengan minyak tamanu.'},
+  {id:2,n:'Sabun Natural Kopi',c:'Sabun Batang',p:20000,s:4,e:'☕',d:'Cold process, ±115 gr. Eksfoliasi lembut kopi.'},
+  {id:3,n:'Sabun Natural Charcoal',c:'Sabun Batang',p:20000,s:7,e:'🖤',d:'Cold process, ±115 gr. Arang aktif.'},
+  {id:4,n:'Sabun Natural Honey Oat',c:'Sabun Batang',p:20000,s:8,e:'🍯',d:'Cold process, ±115 gr. Madu & oat.'},
+  {id:5,n:'Sabun Natural Temulawak',c:'Sabun Batang',p:20000,s:2,e:'🌿',d:'Cold process, ±115 gr. Temulawak, VCO & EVOO.'},
+  {id:6,n:'Sabun Natural Binahong',c:'Sabun Batang',p:20000,s:2,e:'🍃',d:'Cold process, ±115 gr. Binahong, VCO & EVOO.'},
+  {id:7,n:'Bubble Color Lip&Chic – Red',c:'Lipcare',p:30000,s:14,e:'💄',d:'Lip color dengan rosehip & jojoba.'},
+  {id:8,n:'Bubble Color Lip&Chic – Orange',c:'Lipcare',p:30000,s:18,e:'🧡',d:'Lip color dengan rosehip & jojoba.'},
+  {id:9,n:'Bubble LipCare',c:'Lipcare',p:25000,s:3,e:'💧',d:'Pelembab bibir dengan rosehip.'},
+  {id:10,n:'Skincare Balm',c:'Skincare',p:60000,s:1,e:'🌼',d:'Balm multifungsi: calendula, rosehip, jojoba.'}],
+ rec:[{id:1,n:'SPN Tamanu (1 batch)',y:12,m:60,rows:[['Palm oil 700 gr',21000],['Coconut oil 300 gr',27000],['NaOH 147 gr',1640],['Air 330 ml',3300],['Castor oil',150],['Tamanu oil 10 ml',28000],['Inflasi 5%',2997],['Waktu & tenaga',4625],['Stiker & box',1300],['Wrapping',250],['Listrik',625],['Air produksi',500],['Sabun cuci piring',300],['Tissue dapur',1425]]}],
+ sop:[
+  {t:'Siklus produksi bulanan',x:'1. Pra produksi: cek list stok bahan & alat.\n2. Produksi: di tempat masing-masing sesuai jadwal kalender.\n3. Pasca produksi: bersihkan area, catat batch & tanggal.\n4. Labeling/packing/foto produk/RnD.\n5. Masa curing sabun minimal 4 pekan sebelum dijual.'},
+  {t:'Pengendalian kualitas',x:'- Timbang bahan dengan timbangan digital.\n- Gunakan masker & sarung tangan nitril saat handling NaOH.\n- Uji coba varian baru dalam batch kecil sebelum dijual.\n- Jaga kebersihan area produksi.\n- Gunakan hanya bahan bersertifikat halal.'},
+  {t:'Label & kemasan',x:'- Label wajib: logo halal + no. sertifikat, netto, varian, komposisi, tanggal produksi (MFG), tanda simpan di tempat sejuk & kering.\n- Cek kelayakan kemasan sebelum kirim.\n- Packing rapi & estetis.'},
+  {t:'Pencatatan stok & keuangan',x:'- Catat pemasukan/pengeluaran harian.\n- Arsipkan nota pembelian & penjualan.\n- Update stok setiap ada penjualan.\n- Laporan inventaris bahan & alat tiap bulan.\n- Rapat mingguan: evaluasi produksi, stok, harga & promosi.'},
+  {t:'Pengiriman & layanan pelanggan',x:'- Konfirmasi pesanan via WhatsApp, cek alamat.\n- Siapkan produk siap kirim, jadwalkan kurir.\n- Kirim resi; follow up penerimaan & kepuasan pelanggan.\n- Balas komentar & DM (IG, Threads, Shopee) maksimal 1×24 jam.'}]
+};
+const SB={url:'',key:''}; // ISI dari Supabase: Project URL & anon key
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S)S=JSON.parse(JSON.stringify(seed));S.orders=S.orders||[];S.cfg={gs:'',...S.cfg};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const R=n=>'Rp '+Math.round(n||0).toLocaleString('id-ID');
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cart={},cat='Semua',q='',tab='Dashboard',open=false,rid=1,ok=false,srt='',tk='';
+try{ok=sessionStorage.getItem('rho_ok')==='1'}catch(e){}
+const $=h=>document.getElementById('app').innerHTML=h;
+
+function store(){
+ const cats=['Semua',...new Set(S.products.map(p=>p.c))];
+ const L=S.products.filter(p=>(cat=='Semua'||p.c==cat)&&p.n.toLowerCase().includes(q.toLowerCase()));
+ const cn=Object.values(cart).reduce((a,b)=>a+b,0);
+ $(`<header><div class="w"><div class="logo" onclick="go('')"><span class="dot">🫧</span>${E(S.cfg.name)}</div>
+ <input class="s" placeholder="Cari sabun, lipcare, skincare…" value="${E(q)}" oninput="q=this.value;grid()"><select style="width:auto" onchange="srt=this.value;grid()"><option value="">Urutkan</option><option value="a">Harga termurah</option><option value="d">Harga termahal</option></select></div></header>
+ <div class="w"><div class="hero"><h1>${E(S.cfg.tag)}</h1><p>Sabun & perawatan handmade berbahan alami, dibuat dengan cold process.</p>
+ <span class="bd">✓ Halal ${E(S.cfg.halal)}</span><span class="bd">Vegan</span><span class="bd">100% Alami</span></div><div class="card"><b>Cara pesan</b><div class="mut">1. Pilih produk → 2. Isi keranjang, nama & alamat → 3. Kirim pesanan lewat WhatsApp → 4. Bayar & produk dikirim.</div></div>
+ <div class="chips">${cats.map(c=>`<button class="${c==cat?'':'g'}" onclick="cat='${c}';store()">${c}</button>`).join('')}</div>
+ <div class="grid" id="grid"></div></div>
+ <footer>© ${E(S.cfg.name)} · <a href="${E(S.cfg.ig)}">Instagram</a> · ${E(S.cfg.email)} · <a href="#admin">Admin</a></footer>
+ ${cn?`<button class="fab" onclick="open=true;store()">🛒 Keranjang (${cn})</button>`:''}${open?drawer():''}`);grid()}
+function grid(){const g=document.getElementById('grid');if(!g)return;
+ const L=S.products.filter(p=>(cat=='Semua'||p.c==cat)&&p.n.toLowerCase().includes(q.toLowerCase()));
+ g.innerHTML=[...L].sort((a,b)=>srt=='a'?a.p-b.p:srt=='d'?b.p-a.p:0).map(p=>`<div class="p"><div class="im">${p.i?`<img src="${E(p.i)}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.e}</div><div class="b"><h3>${E(p.n)}</h3><div class="mut">${E(p.d)}</div><div class="pr">${R(p.p)}</div>
+ <div class="mut">Stok: ${p.s}</div><button ${p.s<1?'disabled':''} onclick="add(${p.id})">${p.s<1?'Habis':'+ Keranjang'}</button></div></div>`).join('')||'<p class="mut">Produk tidak ditemukan.</p>'}
+function add(id){const p=S.products.find(x=>x.id==id);if((cart[id]||0)<p.s)cart[id]=(cart[id]||0)+1;store()}
+function drawer(){const it=Object.entries(cart).map(([id,n])=>[S.products.find(p=>p.id==id),n]).filter(x=>x[0]);
+ const tot=it.reduce((a,[p,n])=>a+p.p*n,0);
+ return `<div class="dr" onclick="if(event.target==this){open=false;store()}"><div><h2>Keranjang</h2>
+ ${it.map(([p,n])=>`<div class="row"><div style="flex:1">${p.e} ${E(p.n)}<div class="mut">${R(p.p)}</div></div><button class="g" onclick="chg(${p.id},-1)">−</button>${n}<button class="g" onclick="chg(${p.id},1)">+</button></div>`).join('')||'<p class="mut">Kosong.</p>'}
+ <p class="big">Total ${R(tot)}</p><input id="nm" placeholder="Nama"><div class="row"><textarea id="ad" rows="2" placeholder="Alamat pengiriman"></textarea></div>
+ <button style="width:100%" onclick="co()">Pesan via WhatsApp</button><p class="mut">Pembayaran & ongkir dikonfirmasi lewat WhatsApp.</p></div></div>`}
+function chg(id,d){const p=S.products.find(x=>x.id==id);cart[id]=Math.min(p.s,(cart[id]||0)+d);if(cart[id]<=0)delete cart[id];store()}
+function co(){const it=Object.entries(cart).map(([id,n])=>[S.products.find(p=>p.id==id),n]).filter(x=>x[0]);if(!it.length)return;
+ const nm=document.getElementById('nm').value.trim(),ad=document.getElementById('ad').value.trim();if(!nm||!ad)return alert('Isi nama dan alamat dulu.');
+ const t=it.reduce((a,[p,n])=>a+p.p*n,0),o={id:Date.now(),d:new Date().toISOString(),name:nm,addr:ad,items:it.map(([p,n])=>[p.id,p.n,n,p.p]),total:t,st:'Baru'};
+ const m=`Halo ${S.cfg.name}, saya ingin memesan:\n${it.map(([p,n])=>`- ${p.n} x${n} = ${R(p.p*n)}`).join('\n')}\nTotal: ${R(t)}\nNama: ${nm}\nAlamat: ${ad}`;
+ window.open('https://wa.me/'+S.cfg.wa+'?text='+encodeURIComponent(m),'_blank');
+ S.orders.unshift(o);save();if(SB.url)sb('rho_orders','POST',{id:o.id,data:o}).catch(()=>{});cart={};open=false;store()}
+/* ADMIN */
+function login(){return $(`<div class="w"><div class="card" style="max-width:340px;margin:60px auto"><h2>Admin ${E(S.cfg.name)}</h2>
+ <input id="pin" type="password" placeholder="PIN admin"><div class="row"><button onclick="doLogin()">Masuk</button><button class="g" onclick="go('')">Ke toko</button></div>
+ <p class="mut">PIN awal: rho2026 (segera ganti di Pengaturan).</p></div></div>`)}
+function doLogin(){if(document.getElementById('pin').value===S.cfg.pin){ok=true;try{sessionStorage.setItem('rho_ok','1')}catch(e){}location.reload()}else alert('PIN salah')}
+function admin(){if(!ok)return login();
+ const T=['Dashboard','Pesanan','Produk','HPP','SOP','Sinkron','Pengaturan'];
+ let b='';
+ if(tab=='Dashboard'){const O=S.orders,om=O.filter(o=>o.st=='Dikirim'||o.st=='Selesai').reduce((a,o)=>a+o.total,0),low=S.products.filter(p=>p.s<=3);
+ b=`<div class="grid"><div class="card">Omzet<div class="big">${R(om)}</div></div><div class="card">Pesanan baru<div class="big">${O.filter(o=>o.st=='Baru').length}</div></div><div class="card">Total produk<div class="big">${S.products.length}</div></div><div class="card">Stok menipis<div class="big">${low.length}</div></div></div>
+ <div class="card"><b>Perlu restok (stok ≤ 3)</b>${low.map(p=>`<div>${p.e} ${E(p.n)} — sisa ${p.s}</div>`).join('')||'<div class="mut">Semua aman.</div>'}</div>
+ <div class="card"><b>Panduan cepat</b><div class="mut">Pesanan: ubah status · Produk: atur harga & stok · HPP: hitung harga jual · SOP: panduan kerja · Sinkron: backup ke Supabase & Google Sheets.</div></div>`}
+ if(tab=='Pesanan')b=`<div class="card sc"><table><tr><th>Tanggal</th><th>Pembeli</th><th>Pesanan</th><th>Total</th><th>Status</th></tr>${S.orders.map(o=>`<tr><td>${new Date(o.d).toLocaleDateString('id-ID')}</td><td>${E(o.name)}<div class="mut">${E(o.addr)}</div></td><td>${o.items.map(i=>E(i[1])+' ×'+i[2]).join('<br>')}</td><td>${R(o.total)}</td><td><select onchange="setSt(${o.id},this.value)">${['Baru','Diproses','Dikirim','Selesai','Batal'].map(x=>`<option ${x==o.st?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="5" class="mut">Belum ada pesanan.</td></tr>'}</table></div><p class="mut">Stok otomatis berkurang saat status Diproses/Dikirim/Selesai dan kembali jika Batal.</p>`;
+ if(tab=='Sinkron')b=`<div class="card"><b>1. Supabase</b> <span class="mut">${SB.url?'Terhubung: '+E(SB.url):'Belum diisi — edit const SB di atas file.'}</span><div class="row"><input id="se" placeholder="Email admin Supabase"><input id="sp" type="password" placeholder="Password"></div><div class="row"><button onclick="sbLogin()">${tk?'✓ Sudah masuk':'Masuk'}</button><button class="g" onclick="sbPull()">Ambil data ↓</button><button class="g" onclick="sbPush()">Kirim data ↑</button></div><p class="mut">Urutan aman: Masuk → Ambil → edit → Kirim.</p></div>
+ <div class="card"><b>2. Google Sheets</b><input placeholder="URL Web App Apps Script" value="${E(S.cfg.gs)}" onchange="S.cfg.gs=this.value;save()"><div class="row"><button onclick="gsSend()">Cadangkan produk & pesanan</button></div></div>
+ <div class="card"><b>3. GitHub</b><div class="mut">Unggah file ini sebagai index.html ke repository lalu aktifkan GitHub Pages (lihat README).</div></div><div id="lg" class="mut"></div>`;
+ if(tab=='Produk')b=`<div class="card sc"><table><tr><th>Emoji</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Gambar (URL)</th><th></th></tr>
+ ${S.products.map(p=>`<tr><td><input style="width:54px" value="${p.e}" onchange="up(${p.id},'e',this.value)"></td><td><input value="${E(p.n)}" onchange="up(${p.id},'n',this.value)"></td>
+ <td><input value="${E(p.c)}" onchange="up(${p.id},'c',this.value)"></td><td><input type="number" style="width:95px" value="${p.p}" onchange="up(${p.id},'p',+this.value)"></td>
+ <td><input type="number" style="width:70px" value="${p.s}" onchange="up(${p.id},'s',+this.value)"></td><td><input style="width:120px" value="${E(p.i||'')}" onchange="up(${p.id},'i',this.value)"></td><td><button class="r" onclick="del(${p.id})">×</button></td></tr>`).join('')}</table>
+ <div class="row"><button onclick="addP()">+ Produk baru</button></div></div>`;
+ if(tab=='HPP'){const r=S.rec.find(x=>x.id==rid)||S.rec[0];if(!r)b='<div class="card"><button onclick="newR()">+ Resep baru</button></div>';else{rid=r.id;
+  const tot=r.rows.reduce((a,x)=>a+(+x[1]||0),0),h=tot/(r.y||1),hj=h*(1+r.m/100);
+  b=`<div class="card"><div class="row"><select onchange="rid=+this.value;admin()">${S.rec.map(x=>`<option value="${x.id}" ${x.id==rid?'selected':''}>${E(x.n)}</option>`).join('')}</select><button onclick="newR()">+ Baru</button><button class="r" onclick="delR()">Hapus</button></div>
+  <input value="${E(r.n)}" onchange="rc('n',this.value)">
+  <div class="sc"><table>${r.rows.map((x,i)=>`<tr><td><input value="${E(x[0])}" onchange="rr(${i},0,this.value)"></td><td><input type="number" style="width:110px" value="${x[1]}" onchange="rr(${i},1,+this.value)"></td><td><button class="g" onclick="rd(${i})">×</button></td></tr>`).join('')}</table></div>
+  <div class="row"><button class="g" onclick="ra()">+ Komponen biaya</button></div>
+  <div class="row"><label>Jumlah hasil (pcs)<input type="number" value="${r.y}" onchange="rc('y',+this.value)"></label><label>Margin %<input type="number" value="${r.m}" onchange="rc('m',+this.value)"></label></div>
+  <p>Total biaya batch: <b>${R(tot)}</b></p><p>HPP per pcs: <span class="big">${R(h)}</span></p><p>Harga jual saran: <span class="big">${R(Math.ceil(hj/500)*500)}</span> <span class="mut">(laba ±${R(hj-h)}/pcs)</span></p>
+  <div class="row"><select id="tp">${S.products.map(p=>`<option value="${p.id}">${E(p.n)}</option>`).join('')}</select><button onclick="apply(${Math.ceil(hj/500)*500})">Terapkan harga</button></div></div>`}}
+ if(tab=='SOP')b=S.sop.map((s,i)=>`<div class="card"><input value="${E(s.t)}" onchange="S.sop[${i}].t=this.value;save()"><textarea rows="7" onchange="S.sop[${i}].x=this.value;save()">${E(s.x)}</textarea><button class="g" onclick="S.sop.splice(${i},1);save();admin()">Hapus SOP</button></div>`).join('')+`<button onclick="S.sop.push({t:'SOP baru',x:''});save();admin()">+ SOP</button>`;
+ if(tab=='Pengaturan'){const c=S.cfg;const f=(k,l)=>`<label>${l}<input value="${E(c[k])}" onchange="S.cfg.${k}=this.value;save()"></label>`;
+  b=`<div class="card">${f('name','Nama toko')}${f('tag','Tagline')}${f('wa','No. WhatsApp (format 62…)')}${f('ig','Instagram')}${f('email','Email')}${f('halal','No. sertifikat halal')}${f('pin','PIN admin')}</div>
+  <div class="card"><b>Cadangan data</b><p class="mut">Data tersimpan di browser ini. Unduh cadangan secara berkala.</p>
+  <div class="row"><button onclick="exp()">Unduh cadangan</button><button class="g" onclick="document.getElementById('fi').click()">Pulihkan</button><input id="fi" type="file" accept=".json" hidden onchange="imp(this.files[0])"></div></div>`}
+ $(`<header><div class="w"><div class="logo"><span class="dot">🫧</span>Admin</div><span style="flex:1"></span><button class="g" onclick="go('')">Lihat toko</button><button class="g" onclick="ok=false;try{sessionStorage.removeItem('rho_ok')}catch(e){}admin()">Keluar</button></div></header>
+ <div class="w"><div class="tabs">${T.map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';admin()">${t}</button>`).join('')}</div>${b}</div>`)}
+const up=(id,k,v)=>{S.products.find(p=>p.id==id)[k]=v;save()};
+const del=id=>{if(confirm('Hapus produk?')){S.products=S.products.filter(p=>p.id!=id);save();admin()}};
+const addP=()=>{S.products.push({id:Date.now(),n:'Produk baru',c:'Sabun Batang',p:0,s:0,e:'🧼',d:''});save();admin()};
+const cur=()=>S.rec.find(x=>x.id==rid);
+const rc=(k,v)=>{cur()[k]=v;save();admin()},rr=(i,j,v)=>{cur().rows[i][j]=v;save();admin()},rd=i=>{cur().rows.splice(i,1);save();admin()},ra=()=>{cur().rows.push(['Komponen',0]);save();admin()};
+const newR=()=>{const id=Date.now();S.rec.push({id,n:'Resep baru',y:10,m:60,rows:[['Bahan',0]]});rid=id;save();admin()};
+const delR=()=>{if(confirm('Hapus resep?')){S.rec=S.rec.filter(x=>x.id!=rid);rid=S.rec[0]?.id;save();admin()}};
+const apply=p=>{const id=+document.getElementById('tp').value;up(id,'p',p);alert('Harga produk diperbarui.')};
+function exp(){const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S));a.download='rho-bubbles-backup.json';a.click()}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);save();admin()}catch(e){alert('File tidak valid')}};r.readAsText(f)}
+const lg=m=>{const e=document.getElementById('lg');if(e)e.textContent=m};
+async function sb(path,method,body,auth,pref){const r=await fetch(SB.url+'/rest/v1/'+path,{method:method||'GET',headers:{apikey:SB.key,Authorization:'Bearer '+(auth?tk:SB.key),'Content-Type':'application/json',...(pref?{Prefer:pref}:{})},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+async function sbLogin(){try{const r=await fetch(SB.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('se').value,password:document.getElementById('sp').value})}),j=await r.json();if(!j.access_token)throw new Error(j.error_description||'Gagal masuk');tk=j.access_token;admin();lg('Berhasil masuk.')}catch(e){lg('Gagal: '+e.message)}}
+async function sbPush(){try{const{pin,gs,...pub}=S.cfg;await sb('rho_state?on_conflict=id','POST',[{id:'public',data:{products:S.products,cfg:pub}},{id:'admin',data:{rec:S.rec,sop:S.sop}}],1,'resolution=merge-duplicates');for(const o of S.orders)await sb('rho_orders?on_conflict=id','POST',{id:o.id,data:o},1,'resolution=merge-duplicates');lg('Terkirim ke Supabase.')}catch(e){lg('Gagal: '+e.message)}}
+async function sbPull(){try{for(const r of await sb('rho_state?select=id,data',0,0,1)){if(r.id=='public'){S.products=r.data.products;Object.assign(S.cfg,r.data.cfg)}else{S.rec=r.data.rec;S.sop=r.data.sop}}const m=new Map(S.orders.map(o=>[o.id,o]));(await sb('rho_orders?select=data',0,0,1)).forEach(x=>m.set(x.data.id,x.data));S.orders=[...m.values()].sort((a,b)=>b.id-a.id);save();admin();lg('Data berhasil diambil.')}catch(e){lg('Gagal: '+e.message)}}
+async function gsSend(){try{await fetch(S.cfg.gs,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({produk:S.products.map(p=>[p.id,p.n,p.c,p.p,p.s]),pesanan:S.orders.map(o=>[o.id,o.d,o.name,o.addr,o.items.map(i=>i[1]+' x'+i[2]).join('; '),o.total,o.st])})});lg('Terkirim — cek spreadsheet Anda.')}catch(e){lg('Gagal: '+e.message)}}
+async function setSt(id,v){const o=S.orders.find(x=>x.id==id);o.st=v;const adj=d=>o.items.forEach(i=>{const p=S.products.find(x=>x.id==i[0]);if(p)p.s=Math.max(0,p.s+d*i[2])});if(['Diproses','Dikirim','Selesai'].includes(v)&&!o.dec){o.dec=1;adj(-1)}if(v=='Batal'&&o.dec){o.dec=0;adj(1)}save();if(tk)try{await sb('rho_orders?id=eq.'+id,'PATCH',{data:o},1)}catch(e){}admin()}
+function go(h){location.hash=h}
+function route(){location.hash=='#admin'?admin():store()}
+addEventListener('hashchange',route);route();if(SB.url&&!ok)sb('rho_state?id=eq.public&select=data').then(r=>{if(r&&r[0]){S.products=r[0].data.products;Object.assign(S.cfg,r[0].data.cfg);if(location.hash!='#admin')store()}}).catch(()=>{});
+</script></body></html>
