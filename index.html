@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&family=Lora:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 /* Layout: bar pengumuman, header lengket (logo, cari, voucher/pesanan/keranjang), hero carousel + dua kartu promo, grid kategori, flash sale, katalog, keunggulan, cara terima, lokasi + aduan, footer, laci keranjang, modal, bottom-nav HP. Panel admin memakai rute #admin. */
 :root {
@@ -415,6 +415,75 @@ table.t input { width: 100%; min-width: 84px; padding: 6px 8px; border: 1px soli
 
 .hero > #hero:only-child { grid-column: 1 / -1; }
 
+/* ===== Tampilan jurnal: biru logo, putih, huruf serif ===== */
+:root { --bg: #ffffff; --surface-2: #e8f2fe; --line: #d5e5fb; --leaf-soft: #e1eefe; --sky: #b3d4fc; --sunset: #1a1f5c; --sunset-soft: #e8f2fe; --amber: #b3d4fc; --amber-soft: #e8f2fe; --amber-fg: #1a1f5c; --hd-a: #1a1f5c;
+  --font-body: "Karla", system-ui, sans-serif; --font-head: "Lora", Georgia, serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-hot { color: #fff; } }
+:root[data-theme="dark"] .btn-hot { color: #fff; }
+h1, h2, h3, .brand b { font-family: var(--font-head); }
+.announce { background: var(--sky); color: #1a1f5c; }
+.announce .tag { background: #1a1f5c; }
+.announce .loc { color: #1a1f5c; }
+.site-header { background: #fff; color: #1a1f5c; box-shadow: none; border-bottom: 1px solid #d5e5fb; }
+.brand, .brand b em { color: #1a1f5c; }
+.brand img { border-radius: 50%; box-shadow: none; }
+.brand small { color: #4a5580; }
+.site-header .hd-btn { color: #1a1f5c; border-color: #b3d4fc; }
+.sb-row input { background: #f1f7ff; border: 1px solid #b3d4fc; border-radius: 999px; }
+.sb-row button { background: #1a1f5c; border-radius: 999px; }
+.kw b, .kw button { color: #1a1f5c; }
+.cart-btn, .cart-btn:hover { background: #1a1f5c; color: #fff; border-color: #1a1f5c; border-radius: 999px; }
+.badge-n { background: #b3d4fc; color: #1a1f5c; }
+.hd-btn .badge-n { background: #1a1f5c; color: #fff; }
+.btn { border-radius: 999px; }
+.sec-h h2 { font-size: 22px; text-transform: none; letter-spacing: 0; }
+.finder-head { text-align: center; max-width: 620px; margin: 0 auto 16px; }
+.finder-head h2 { font-size: clamp(25px, 5vw, 38px); line-height: 1.2; margin-top: 6px; color: #1a1f5c; }
+[data-theme="dark"] .finder-head h2 { color: var(--fg); }
+.skin-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; max-width: 760px; margin: 0 auto 16px; }
+.skin-tabs button { padding: 13px 8px; border-radius: 14px; border: 1px solid #b3d4fc; background: var(--surface); font-weight: 700; font-size: 15px; }
+.skin-tabs button[aria-pressed="true"] { background: #1a1f5c; border-color: #1a1f5c; color: #fff; }
+.pick { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: center; max-width: 760px; margin: 0 auto; padding: 18px; background: var(--surface-2); border-radius: 24px; }
+.pick-info { display: grid; gap: 8px; justify-items: start; }
+.pick-info h3 { font-size: 24px; }
+.pick .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick .btn-ghost { border-color: #1a1f5c; }
+.jurnal { border-top: 3px double #b3d4fc; padding-top: 26px; }
+.jgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.jcard { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.jcard h3 { font-size: 20px; font-style: italic; }
+.jcard button { background: none; border: 0; padding: 0; text-align: left; font-weight: 700; color: var(--accent); font-size: 13px; }
+.cat { border-radius: 999px; flex-direction: row; padding: 6px 14px 6px 6px; }
+.cat .ci { width: 30px; height: 30px; border-radius: 50%; font-size: 16px; }
+.cat[aria-pressed="true"] .ci { background: #b3d4fc; }
+.art { background: linear-gradient(135deg, #e8f2fe, #b3d4fc); }
+footer { background: #1a1f5c; }
+@media (max-width: 620px) { .pick { grid-template-columns: 1fr; } }
+.pr { white-space: nowrap; }
+.card-row { flex-wrap: wrap; }
+@media (max-width: 620px) { .card-row .btn { width: 100%; } .pick .art { max-width: 230px; width: 100%; justify-self: center; } }
+.site-header .hd-btn.cart-btn { color: #fff; border-color: #1a1f5c; }
+/* ringkas */
+.see-all { grid-column: 1 / -1; border-color: #1a1f5c; }
+.jgrid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.jcard { flex: 0 0 min(46%, 210px); scroll-snap-align: start; }
+details.fold { margin-top: 10px; padding-top: 0; padding-bottom: 0; }
+details.fold > summary { cursor: pointer; font-family: var(--font-head); font-weight: 700; font-size: 17px; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+details.fold > summary::after { content: "+"; font-size: 22px; line-height: 1; }
+details.fold[open] > summary::after { content: "−"; }
+details.fold > :last-child { margin-bottom: 14px; }
+@media (max-width: 620px) {
+  .finder-head h2 { font-size: 22px; }
+  .skin-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .skin-tabs button { padding: 9px 2px; font-size: 12.5px; }
+  .pick { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
+  .pick-info { gap: 5px; }
+  .pick-info h3 { font-size: 17px; }
+  .pick .eyebrow, .pick small { font-size: 11px; }
+  .pick .btn { padding: 8px 12px; font-size: 13px; }
+  .card p { display: none; }
+}
+
 </style>
 <div id="demo-bar" class="demo-bar" hidden></div>
 <div id="view-store" hidden></div>
@@ -426,7 +495,7 @@ var CONFIG = { apiUrl: "https://ahhqjcbuhylrnogspcug.supabase.co/functions/v1/ap
 (function () {
 'use strict';
 /* ===== Data bawaan (satu sumber untuk Code.gs dan halaman ini) ===== */
-var DEFAULT_S = {"storeName": "Rho Bubbles", "tagline": "Bersih, Sehat, Alami", "logoUrl": "", "announceBadge": "Handmade", "announceText": "Sabun & perawatan berbahan alami, dibuat dengan cold process.", "heroSlides": [{"badge": "Handmade cold process", "title": "Bersih, Sehat, Alami", "desc": "Sabun & perawatan handmade berbahan alami. Halal ID61110038782390126 · Vegan · 100% Alami.", "cta": "Belanja sekarang", "emoji": "🫧"}], "keywords": "Tamanu, Kopi, Charcoal, Lip, Balm", "categories": [{"name": "Sabun Batang", "emoji": "🧼"}, {"name": "Lipcare", "emoji": "💄"}, {"name": "Skincare", "emoji": "🌼"}], "flashTitle": "FLASH SALE", "flashNote": "Kuota terbatas.", "about": "Rho Bubbles membuat sabun dan perawatan handmade berbahan alami dengan cara cold process.", "values": [{"icon": "🫧", "title": "Cold process", "text": "Sabun dibuat tanpa pemanasan tinggi."}, {"icon": "🌿", "title": "Bahan alami", "text": "Tamanu, kopi, madu, temulawak, binahong, rosehip, dan jojoba."}, {"icon": "✅", "title": "Halal", "text": "ID61110038782390126"}], "whatsapp": "08973124735", "email": "Rho.bubbles1@gmail.com", "instagram": "", "facebook": "", "tiktok": "", "youtube": "", "marketplace": "", "address": "Jl. Parit Wak Gatak Hilir, Komplek Skyland", "hours": "Jam buka belum diisi", "mapsEmbed": "", "mapsLink": "", "storeOpen": true, "closedMessage": "Toko sedang tutup sementara.", "complaintEnabled": true, "delivery": {"pickup": {"enabled": true, "label": "Ambil sendiri", "address": "Jl. Parit Wak Gatak Hilir, Komplek Skyland", "mapsLink": "", "hours": "sesuai janji", "note": "Tunjukkan nomor pesanan saat mengambil."}, "courier": {"enabled": true, "label": "Dikirim kurir", "note": "Ongkir dikonfirmasi admin lewat WhatsApp.", "options": [{"name": "Kurir pilihan admin", "fee": 0}]}, "scheduled": {"enabled": false, "label": "Kurir toko", "note": "", "freeFrom": 0, "daysAhead": 3, "zones": [{"name": "Dalam kota", "fee": 0}], "slots": [{"name": "Siang", "time": "13.00 - 16.00 WIB", "daysBefore": 1, "cutoffHour": 20, "capacity": 0}]}}, "payment": {"methods": [{"name": "Transfer bank", "detail": "Nomor rekening dikirim lewat WhatsApp."}, {"name": "COD (bayar tunai)", "detail": "Bayar saat barang diterima atau diambil."}]}, "vouchers": [], "tebus": {"enabled": false, "min": 0, "items": []}, "finance": {"courierCost": 0, "workDays": 26, "targetMargin": 25, "opex": []}};
+var DEFAULT_S = {"storeName": "Rho Bubbles", "tagline": "Bersih, Sehat, Alami", "logoUrl": "", "announceBadge": "Handmade", "announceText": "Sabun & perawatan berbahan alami, dibuat dengan cold process.", "heroSlides": [{"badge": "Handmade cold process", "title": "Bersih, Sehat, Alami", "desc": "Sabun & perawatan handmade berbahan alami. Halal ID61110038782390126 · Vegan · 100% Alami.", "cta": "Belanja sekarang", "emoji": "🫧"}], "keywords": "Tamanu, Kopi, Charcoal, Lip, Balm", "categories": [{"name": "Sabun Batang", "emoji": "🧼"}, {"name": "Lipcare", "emoji": "💄"}, {"name": "Skincare", "emoji": "🌼"}], "flashTitle": "FLASH SALE", "flashNote": "Kuota terbatas.", "about": "Rho Bubbles membuat sabun dan perawatan handmade berbahan alami dengan cara cold process.", "values": [{"icon": "🫧", "title": "Cold process", "text": "Sabun dibuat tanpa pemanasan tinggi."}, {"icon": "🌿", "title": "Bahan alami", "text": "Tamanu, kopi, madu, temulawak, binahong, rosehip, dan jojoba."}, {"icon": "✅", "title": "Halal", "text": "ID61110038782390126"}], "whatsapp": "08973124735", "email": "Rho.bubbles1@gmail.com", "instagram": "", "facebook": "", "tiktok": "", "youtube": "", "marketplace": "", "address": "Jl. Parit Wak Gatak Hilir, Komplek Skyland", "hours": "Jam buka belum diisi", "mapsEmbed": "", "mapsLink": "", "storeOpen": true, "closedMessage": "Toko sedang tutup sementara.", "complaintEnabled": true, "delivery": {"pickup": {"enabled": true, "label": "Ambil sendiri", "address": "Jl. Parit Wak Gatak Hilir, Komplek Skyland", "mapsLink": "", "hours": "sesuai janji", "note": "Tunjukkan nomor pesanan saat mengambil."}, "courier": {"enabled": true, "label": "Dikirim kurir", "note": "Ongkir dikonfirmasi admin lewat WhatsApp.", "options": [{"name": "Kurir pilihan admin", "fee": 0}]}, "scheduled": {"enabled": false, "label": "Kurir toko", "note": "", "freeFrom": 0, "daysAhead": 3, "zones": [{"name": "Dalam kota", "fee": 0}], "slots": [{"name": "Siang", "time": "13.00 - 16.00 WIB", "daysBefore": 1, "cutoffHour": 20, "capacity": 0}]}}, "payment": {"methods": [{"name": "Transfer bank", "detail": "Nomor rekening dikirim lewat WhatsApp."}, {"name": "COD (bayar tunai)", "detail": "Bayar saat barang diterima atau diambil."}]}, "vouchers": [], "tebus": {"enabled": false, "min": 0, "items": []}, "finance": {"courierCost": 0, "workDays": 26, "targetMargin": 25, "opex": []}, "skinTitle": "Bagaimana kondisi kulitmu?", "skin": [{"name": "Kering", "productId": "P04", "note": ""}, {"name": "Berminyak", "productId": "P03", "note": ""}, {"name": "Sensitif", "productId": "P01", "note": ""}, {"name": "Kusam", "productId": "P02", "note": ""}], "jurnalTitle": "Kenali bahan yang menyentuh kulitmu", "jurnal": [{"name": "Tamanu", "story": "", "productId": "P01"}, {"name": "Temulawak", "story": "", "productId": "P05"}, {"name": "Binahong", "story": "", "productId": "P06"}, {"name": "Rosehip", "story": "", "productId": "P09"}]};
 var SEED = [{"id": "P01", "name": "Sabun Natural Tamanu", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🧽", "badge": "", "desc": "Cold process, ±115 gr. Dengan minyak tamanu.", "prep": "", "packs": "", "stock": null, "flash": null, "size": "±115 gr"}, {"id": "P02", "name": "Sabun Natural Kopi", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "☕", "badge": "", "desc": "Cold process, ±115 gr. Eksfoliasi lembut kopi.", "prep": "", "packs": "", "stock": null, "flash": null, "size": "±115 gr"}, {"id": "P03", "name": "Sabun Natural Charcoal", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🖤", "badge": "", "desc": "Cold process, ±115 gr. Arang aktif.", "prep": "", "packs": "", "stock": null, "flash": null, "size": "±115 gr"}, {"id": "P04", "name": "Sabun Natural Honey Oat", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🍯", "badge": "", "desc": "Cold process, ±115 gr. Madu & oat.", "prep": "", "packs": "", "stock": 8, "flash": null, "size": "±115 gr"}, {"id": "P05", "name": "Sabun Natural Temulawak", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🌿", "badge": "", "desc": "Cold process, ±115 gr. Temulawak, VCO & EVOO.", "prep": "", "packs": "", "stock": 2, "flash": null, "size": "±115 gr"}, {"id": "P06", "name": "Sabun Natural Binahong", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🍃", "badge": "", "desc": "Cold process, ±115 gr. Binahong, VCO & EVOO.", "prep": "", "packs": "", "stock": 2, "flash": null, "size": "±115 gr"}, {"id": "P07", "name": "Bubble Color Lip&Chic – Red", "cat": "Lipcare", "price": 30000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "💄", "badge": "", "desc": "Lip color dengan rosehip & jojoba.", "prep": "", "packs": "", "stock": 14, "flash": null, "size": ""}, {"id": "P08", "name": "Bubble Color Lip&Chic – Orange", "cat": "Lipcare", "price": 30000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🧡", "badge": "", "desc": "Lip color dengan rosehip & jojoba.", "prep": "", "packs": "", "stock": 18, "flash": null, "size": ""}, {"id": "P09", "name": "Bubble LipCare", "cat": "Lipcare", "price": 25000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "💧", "badge": "", "desc": "Pelembab bibir dengan rosehip.", "prep": "", "packs": "", "stock": 3, "flash": null, "size": ""}, {"id": "P10", "name": "Skincare Balm", "cat": "Skincare", "price": 60000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🌼", "badge": "", "desc": "Balm multifungsi: calendula, rosehip, jojoba.", "prep": "", "packs": "", "stock": 1, "flash": null, "size": ""}];
 var LOGO_SM = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIgZmlsbD0iI2IzZDRmYyIvPjxwYXRoIGQ9Ik0wIDUwYTUwIDUwIDAgMCAxIDEwMCAwcS01MC0yNC0xMDAgMCIgZmlsbD0iIzFhMWY1YyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ij48Y2lyY2xlIGN4PSI0MiIgY3k9IjYwIiByPSIxMyIvPjxjaXJjbGUgY3g9IjY2IiBjeT0iNzIiIHI9IjgiLz48Y2lyY2xlIGN4PSI2NiIgY3k9IjUwIiByPSI1Ii8+PC9nPjwvc3ZnPg==";
 var LOGO_LG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIgZmlsbD0iI2IzZDRmYyIvPjxwYXRoIGQ9Ik0wIDUwYTUwIDUwIDAgMCAxIDEwMCAwcS01MC0yNC0xMDAgMCIgZmlsbD0iIzFhMWY1YyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ij48Y2lyY2xlIGN4PSI0MiIgY3k9IjYwIiByPSIxMyIvPjxjaXJjbGUgY3g9IjY2IiBjeT0iNzIiIHI9IjgiLz48Y2lyY2xlIGN4PSI2NiIgY3k9IjUwIiByPSI1Ii8+PC9nPjwvc3ZnPg==";
@@ -794,12 +863,13 @@ function renderStore() {
     '<a class="hd-btn admin-btn" href="#admin" aria-label="Masuk admin" title="Masuk admin"><span class="ic">🔐</span>Admin</a>' +
     '<button class="hd-btn cart-btn" data-a="cart" aria-label="Buka keranjang"><span class="ic">🛒</span><span class="label">Keranjang</span><span class="badge-n" id="cart-n"></span></button></div></div></header>';
   h += '<main>';
-  h += '<section class="wrap sec" id="top" style="padding-top:18px"><div class="hero"><div id="hero"></div>' + ((S.vouchers || []).length ? '<div class="promos"><button class="promo p2" data-a="vouchers"><div><span class="t">Voucher</span><h3>Klaim voucher belanja</h3><p>Potongan harga</p></div><div class="ic">🎟️</div></button></div>' : '') + '</div></section>';
-  h += '<section class="wrap sec"><div class="sec-h"><h2>Kategori</h2></div><div class="cats" id="cats">' + cats.map(function (c) { return '<button class="cat" data-a="cat" data-c="' + esc(c.name) + '" aria-pressed="' + (St.cat === c.name) + '"><span class="ci">' + esc(c.emoji) + '</span>' + esc(c.name) + '</button>'; }).join('') + '</div></section>';
+  h += '<section class="wrap sec finder" id="top"><div class="finder-head"><span class="eyebrow">' + esc(S.tagline) + '</span><h2>' + esc(S.skinTitle) + '</h2></div><div id="skin"></div></section>';
+  h += '<div class="wrap chips" id="cats">' + cats.map(function (c) { return '<button class="cat" data-a="cat" data-c="' + esc(c.name) + '" aria-pressed="' + (St.cat === c.name) + '">' + esc(c.name) + '</button>'; }).join('') + '</div>';
   if (S.services && (S.services.items || []).length) h += '<section class="wrap sec"><div class="sec-h"><h2>' + esc(S.services.title || 'Layanan kami') + '</h2></div><div class="svcs">' + S.services.items.map(function (x) { return '<button class="svc" data-a="cat" data-c="' + esc(x.cat) + '"><span class="si">' + esc(x.icon) + '</span><b>' + esc(x.title) + '</b><span>' + esc(x.text) + '</span></button>'; }).join('') + '</div></section>';
   h += '<section class="wrap sec" id="flash"></section>';
   h += '<section class="wrap sec" id="katalog"><div class="sortbar"><div class="sec-h" style="margin:0"><h2>Semua produk</h2></div><div class="sorts"><span>Urutkan:</span>' +
     [['rel', 'Terkait'], ['best', 'Terlaris'], ['low', 'Termurah'], ['high', 'Termahal']].map(function (s) { return '<button class="sort" data-a="sort" data-s="' + s[0] + '" aria-pressed="' + (St.sort === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div></div><div class="count muted" id="count"></div><div class="grid" id="grid"></div></section>';
+  h += jurnalSection();
   h += '<section class="wrap sec"><div class="sec-h"><h2>Kenapa belanja di ' + esc(S.storeName) + '</h2></div><p class="muted" style="margin-bottom:14px;max-width:70ch">' + esc(S.about) + '</p><div class="vals">' + (S.values || []).map(function (x) { return '<div class="val"><div class="vi">' + esc(x.icon) + '</div><div><b>' + esc(x.title) + '</b><span>' + esc(x.text) + '</span></div></div>'; }).join('') + '</div></section>';
   h += deliverySection();
   h += locationSection();
@@ -811,8 +881,39 @@ function renderStore() {
   h += '<div class="scrim" data-a="closeall"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Keranjang belanja" aria-modal="true"></aside>';
   h += '<nav class="bnav" aria-label="Menu bawah"><a href="#top" data-a="top"><span class="ic">🏠</span>Beranda</a><button data-a="catalogGo"><span class="ic">🗂️</span>Katalog</button>' + ((S.vouchers || []).length ? '<button data-a="vouchers"><span class="ic">🎟️</span>Voucher</button>' : '') + '<button data-a="track"><span class="ic">📦</span>Pesanan</button><button data-a="cart"><span class="ic">🛒</span>Keranjang<span class="badge-n" id="cart-n2"></span></button></nav>';
   v.innerHTML = h;
-  renderHero(); renderFlash(); renderGrid(); renderBadge(); renderDrawer();
+  foldInfo(v); renderSkin(); renderFlash(); renderGrid(); renderBadge(); renderDrawer();
   startTimers();
+}
+
+/* bagian informasi dilipat agar halaman tidak panjang */
+function foldInfo(v) {
+  var list = [].filter.call(v.querySelectorAll('main section'), function (s) { var h = s.querySelector('h2'); return /^(antar|lokasi|aduan)$/.test(s.id) || (h && h.textContent.indexOf('Kenapa belanja') === 0); });
+  list.reverse().forEach(function (s) {
+    var d = document.createElement('details'), sum = document.createElement('summary'), h = s.querySelector('h2');
+    d.id = s.id; d.className = s.className + ' fold'; sum.textContent = h.textContent; h.parentNode.remove(); d.appendChild(sum);
+    var inner = s.querySelector('section#aduan'); if (inner) s.parentNode.insertBefore(inner, s.nextSibling);
+    while (s.firstChild) d.appendChild(s.firstChild);
+    s.parentNode.replaceChild(d, s);
+  });
+}
+
+/* ----- pilih sesuai kondisi kulit ----- */
+function renderSkin() {
+  var el = $('skin'); if (!el) return;
+  var list = (St.S.skin || []).filter(function (x) { return x.name && prodById(x.productId); });
+  if (!list.length) { el.parentNode.hidden = true; return; }
+  if (!(St.skin < list.length)) St.skin = 0;
+  var cur = list[St.skin], p = prodById(cur.productId), out = stockOf(p) === 0, opts = p.prep.length || p.packs.length;
+  el.innerHTML = '<div class="skin-tabs">' + list.map(function (x, i) { return '<button data-a="skin" data-i="' + i + '" aria-pressed="' + (i === St.skin) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' +
+    '<div class="pick">' + artHtml(p) + '<div class="pick-info"><span class="eyebrow">Pilihan untuk kulit ' + esc(cur.name.toLowerCase()) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' + (cur.note ? '<p>' + esc(cur.note) + '</p>' : '') + '<div class="pr">' + priceHtml(p) + '</div><div class="acts"><button class="btn btn-primary" data-a="' + (opts ? 'open' : 'add') + '" data-id="' + esc(p.id) + '"' + (out || !St.S.storeOpen ? ' disabled' : '') + '>' + (out ? 'Stok habis' : '+ Keranjang') + '</button><button class="btn btn-ghost" data-a="open" data-id="' + esc(p.id) + '">Detail</button></div><small class="muted">Saran awal. Reaksi tiap kulit bisa berbeda.</small></div></div>';
+}
+function jurnalSection() {
+  var list = (St.S.jurnal || []).filter(function (x) { return x.name; });
+  if (!list.length) return '';
+  return '<section class="wrap sec jurnal" id="jurnal"><div class="finder-head"><span class="eyebrow">Jurnal bahan alami</span><h2>' + esc(St.S.jurnalTitle) + '</h2></div><div class="jgrid">' + list.map(function (x) {
+    var p = prodById(x.productId);
+    return '<article class="jcard">' + (p ? artHtml(p) : '') + '<h3>' + esc(x.name) + '</h3>' + (x.story ? '<p>' + esc(x.story) + '</p>' : '') + (p ? '<button data-a="open" data-id="' + esc(p.id) + '">Ada di ' + esc(p.name) + ' →</button>' : '') + '</article>';
+  }).join('') + '</div></section>';
 }
 
 function renderHero() {
@@ -866,12 +967,14 @@ function renderGrid() {
   var l = filtered();
   $('count').textContent = l.length + ' produk' + (St.cat !== 'Semua' ? ' di ' + St.cat : '') + (St.q ? ' untuk "' + St.q + '"' : '');
   if (!l.length) { g.innerHTML = '<div class="empty muted" style="grid-column:1/-1;text-align:center;padding:40px 0">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>'; return; }
+  var cut = St.cat === 'Semua' && !St.q && !St.all && l.length > 4, total = l.length;
+  if (cut) l = l.slice(0, 4);
   g.innerHTML = l.map(function (p) {
     var out = stockOf(p) === 0, opts = p.prep.length || p.packs.length;
     var meta = '<span>' + (p.sold > 0 ? 'Terjual ' + p.sold : 'Baru') + '</span><span' + (stockOf(p) <= 5 && !out ? ' class="low"' : '') + '>' + (out ? 'Habis' : stockOf(p) === Infinity ? 'Stok tersedia' : 'Sisa ' + p.stock) + '</span>';
     return '<article class="card' + (out ? ' out' : '') + '"><button class="open" data-a="open" data-id="' + esc(p.id) + '">' + artHtml(p) + '<span class="cat-l">' + (isSvc(p) ? '<i class="svc-t">JASA</i> ' : '') + esc(p.cat) + '</span><h3>' + esc(p.name) + '</h3>' + (p.size ? '<div class="sz">' + esc(p.size) + '</div>' : '') + '<p>' + esc(p.desc) + '</p>' + ((p.tiers || []).length ? '<div class="tier-chip">Beli banyak hemat sampai ' + p.tiers[p.tiers.length - 1].pct + '%</div>' : '') + '</button>' +
       '<div class="card-foot"><div class="card-row"><div class="pr">' + priceHtml(p) + '</div><button class="btn btn-primary btn-sm" data-a="' + (opts ? 'open' : 'add') + '" data-id="' + esc(p.id) + '"' + (out || !St.S.storeOpen ? ' disabled' : '') + '>' + (opts ? 'Pilih' : '+ Keranjang') + '</button></div><div class="card-meta">' + meta + '</div></div></article>';
-  }).join('');
+  }).join('') + (cut ? '<button class="btn btn-ghost see-all" data-a="all">Lihat semua produk (' + total + ')</button>' : '');
 }
 function renderBadge() {
   var n = cartCount();
@@ -1134,7 +1237,7 @@ function openCart(stage) {
   renderDrawer(); document.body.classList.add('cart-open');
 }
 function closeAll() { document.body.classList.remove('cart-open'); closeModal(); if (St.stage === 'done') St.stage = 'cart'; }
-function scrollTo_(id) { closeAll(); var e = $(id); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function scrollTo_(id) { closeAll(); var e = $(id); if (e && e.tagName === 'DETAILS') e.open = true; if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
 function sendComplaint() {
   var r = $('c-res'), body = { action: 'complaint', name: $('c-name').value.trim(), wa: $('c-wa').value, orderId: $('c-oid').value.trim(), type: $('c-type').value, message: $('c-msg').value.trim() };
@@ -1155,6 +1258,8 @@ function onStoreClick(e) {
     case 'top': e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
     case 'search': St.q = $('q').value; renderGrid(); scrollTo_('katalog'); break;
     case 'kw': St.q = el.getAttribute('data-k'); $('q').value = St.q; renderGrid(); scrollTo_('katalog'); break;
+    case 'all': St.all = true; renderGrid(); break;
+    case 'skin': St.skin = +el.getAttribute('data-i'); renderSkin(); break;
     case 'cat': St.cat = el.getAttribute('data-c'); document.querySelectorAll('.cat').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-c') === St.cat); }); renderGrid(); scrollTo_('katalog'); break;
     case 'sort': St.sort = el.getAttribute('data-s'); document.querySelectorAll('.sort').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-s') === St.sort); }); renderGrid(); break;
     case 'slide': St.slide = +el.getAttribute('data-i'); renderHero(); break;
@@ -1211,7 +1316,7 @@ try { AD.token = sessionStorage.getItem('rho_tok') || ''; AD.sheetUrl = sessionS
 var TABS = [['pesanan', 'Pesanan'], ['produk', 'Produk'], ['keuangan', 'Keuangan'], ['promo', 'Promo & Tampilan'], ['pengaturan', 'Pengaturan'], ['aduan', 'Aduan'], ['data', 'Data & Backup']];
 var ROW_TPL = {
   heroSlides: { badge: '', title: '', desc: '', cta: 'Belanja sekarang', emoji: '🛒' }, categories: { name: '', emoji: '🛒' }, values: { icon: '⭐', title: '', text: '' },
-  vouchers: { code: '', label: '', type: 'potongan', value: 0, min: 0, newOnly: false, maxUses: 0, active: true, desc: '' },
+  skin: { name: '', productId: '', note: '' }, jurnal: { name: '', story: '', productId: '' }, vouchers: { code: '', label: '', type: 'potongan', value: 0, min: 0, newOnly: false, maxUses: 0, active: true, desc: '' },
   items: { id: '', name: '', price: 0, normalPrice: 0, emoji: '🛒', hpp: 0 }, options: { name: '', fee: 0 }, zones: { name: '', fee: 8000 },
   slots: { name: '', time: '', daysBefore: 0, cutoffHour: 12, capacity: 30 }, methods: { name: '', detail: '' }, opex: { name: '', amount: 0 },
   materials: { name: '', buyPrice: 0, buyQty: 1000, useQty: 0, shrink: 0 }, extras: { name: '', kind: 'overhead', amount: 0 }
@@ -1457,8 +1562,10 @@ function rowsEditor(path, cols) {
 
 /* ---------- Promo & tampilan ---------- */
 function tabPromo() {
-  var h = '<div class="set-sec"><h3>Bar pengumuman</h3><div class="two-f">' + fld('Label kecil', 'announceBadge') + '</div>' + fld('Teks pengumuman', 'announceText', { area: true }) + '</div>';
-  h += '<div class="set-sec"><h3>Banner utama (slide)</h3>' + rowsEditor('heroSlides', [{ k: 'badge', l: 'Label' }, { k: 'title', l: 'Judul' }, { k: 'desc', l: 'Deskripsi' }, { k: 'cta', l: 'Tombol' }, { k: 'emoji', l: 'Emoji' }]) + '</div>';
+  var po = [['', '- pilih produk -']].concat(AD.data.products.map(function (p) { return [p.id, esc(p.name)]; }));
+  var h = '<div class="set-sec"><h3>Pilihan sesuai kondisi kulit</h3>' + fld('Judul', 'skinTitle') + rowsEditor('skin', [{ k: 'name', l: 'Kondisi kulit' }, { k: 'productId', l: 'Produk', t: 's', o: po }, { k: 'note', l: 'Alasan / cara pakai' }]) + '</div>';
+  h += '<div class="set-sec"><h3>Jurnal bahan</h3>' + fld('Judul', 'jurnalTitle') + rowsEditor('jurnal', [{ k: 'name', l: 'Nama bahan' }, { k: 'story', l: 'Cerita bahan' }, { k: 'productId', l: 'Produk', t: 's', o: po }]) + '</div>';
+  h += '<div class="set-sec"><h3>Bar pengumuman</h3><div class="two-f">' + fld('Label kecil', 'announceBadge') + '</div>' + fld('Teks pengumuman', 'announceText', { area: true }) + '</div>';
   h += '<div class="set-sec"><h3>Pencarian populer dan kategori</h3>' + fld('Kata kunci populer (pisahkan koma)', 'keywords') + '<h4 style="margin-top:12px">Kategori</h4><p class="hint">Nama kategori harus sama dengan isian Kategori di produk.</p>' + rowsEditor('categories', [{ k: 'name', l: 'Nama kategori' }, { k: 'emoji', l: 'Emoji' }]) + '</div>';
   h += '<div class="set-sec"><h3>Flash sale</h3><div class="two-f">' + fld('Judul', 'flashTitle') + fld('Catatan', 'flashNote') + '</div><p class="hint">Harga, jam berakhir, dan kuota flash diatur per produk di tab Produk.</p></div>';
   h += '<div class="set-sec"><h3>Voucher</h3>' + rowsEditor('vouchers', [{ k: 'code', l: 'Kode' }, { k: 'label', l: 'Nama promo' }, { k: 'type', l: 'Jenis', t: 's', o: [['potongan', 'Potongan Rp'], ['ongkir', 'Gratis ongkir']] }, { k: 'value', l: 'Nilai potongan (Rp)', t: 'n' }, { k: 'min', l: 'Min. belanja (Rp)', t: 'n' }, { k: 'maxUses', l: 'Kuota pakai (0 = bebas)', t: 'n' }, { k: 'desc', l: 'Keterangan' }, { k: 'newOnly', l: 'Hanya pelanggan baru', t: 'b' }, { k: 'active', l: 'Aktif', t: 'b' }]) + '</div>';
