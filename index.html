@@ -820,7 +820,7 @@ function renderHero() {
   if (!sl.length) { el.innerHTML = ''; return; }
   St.slide = St.slide % sl.length; var s = sl[St.slide];
   el.innerHTML = '<div class="slide"><div class="slide-in"><div><span class="tag">' + esc(s.badge) + '</span><h2>' + esc(s.title) + '</h2><p>' + esc(s.desc) + '</p><div class="acts"><button class="btn btn-hot" data-a="catalogGo">' + esc(s.cta || 'Belanja') + '</button><button class="btn btn-ghost" data-a="track">Lacak pesanan</button></div></div>' +
-    '<div class="logo-card"><img src="' + esc(logoLg(S)) + '" alt="' + esc(S.storeName) + '"><span class="em">' + esc(s.emoji || '🛒') + '</span></div></div>' +
+    '<div class="logo-card"><img src="' + esc(logoLg(S)) + '" alt="' + esc(S.storeName) + '">' + (imgSrc(S.logoUrl) ? '' : '<span class="em">' + esc(s.emoji || '🛒') + '</span>') + '</div></div>' +
     (sl.length > 1 ? '<div class="dots">' + sl.map(function (_, i) { return '<button data-a="slide" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '" aria-current="' + (i === St.slide) + '"></button>'; }).join('') + '</div>' : '') + '</div>';
 }
 
@@ -1334,6 +1334,35 @@ function peCalc() {
   $('pe-calc').innerHTML = has ? 'Modal total <b>' + rp(cost) + '</b> · Margin <span class="mg ' + mgClass(m, true) + '">' + rp(m.rp) + ' (' + m.pct + '%)</span><div class="row" style="margin-top:6px">Harga saran untuk target margin ' + tg + '%: <b>' + rp(sug) + '</b> <button class="btn btn-sm btn-ghost" data-a="peSuggest" data-v="' + sug + '">Pakai</button></div>' : 'Isi HPP untuk melihat margin dan harga saran.';
   var th = $('pe-th'); if (th && !imgSrc(p.image)) th.textContent = p.emoji || '🛒';
 }
+/* ===== Atur posisi logo (perbesar, geser, latar) ===== */
+function openLogoEditor(src) {
+  var im = new Image();
+  if (!/^data:/.test(src)) im.crossOrigin = 'anonymous';
+  im.onerror = function () { toast('Gambar logo tidak bisa dibuka. Pilih file logonya lagi.', true); };
+  im.onload = function () {
+    function sl(id, label, min, max, val) { return '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="range" min="' + min + '" max="' + max + '" value="' + val + '" style="width:100%"></div>'; }
+    openModal(mHead('Atur posisi logo') + '<canvas id="lg-cv" width="600" height="600" style="width:240px;height:240px;display:block;margin:0 auto;border-radius:28px;border:1px solid var(--line)"></canvas>' +
+      sl('lg-z', 'Ukuran', 50, 300, 100) + sl('lg-x', 'Geser kiri - kanan', -100, 100, 0) + sl('lg-y', 'Geser atas - bawah', -100, 100, 0) +
+      '<div class="field"><label for="lg-bg">Warna latar</label><input id="lg-bg" type="color" value="#ffffff"></div><button class="btn btn-primary" id="lg-ok" style="margin-top:12px;width:100%">Pakai logo ini</button><div id="lg-st" class="hint"></div>', true);
+    var cv = $('lg-cv');
+    function draw() {
+      var g = cv.getContext('2d'), s = Math.min(600 / im.width, 600 / im.height) * $('lg-z').value / 100, w = im.width * s, h = im.height * s;
+      g.fillStyle = $('lg-bg').value; g.fillRect(0, 0, 600, 600);
+      g.drawImage(im, (600 - w) / 2 + $('lg-x').value * 3, (600 - h) / 2 + $('lg-y').value * 3, w, h);
+    }
+    ['lg-z', 'lg-x', 'lg-y', 'lg-bg'].forEach(function (i) { $(i).addEventListener('input', draw); });
+    $('lg-ok').addEventListener('click', function () {
+      var data; try { data = cv.toDataURL('image/png').split(',')[1]; } catch (e) { $('lg-st').textContent = 'Pilih file logonya lagi.'; return; }
+      $('lg-st').textContent = 'Menyimpan...';
+      aCall('adminUpload', { mime: 'image/png', filename: 'logo.png', data: data }).then(function (r) {
+        if (!r || !r.ok) { $('lg-st').textContent = (r && r.error) || 'Gagal mengunggah.'; return; }
+        AD.S.logoUrl = r.url; markDirty(); closeModal(); renderAdmin(); toast('Logo diatur. Tekan Simpan perubahan.');
+      });
+    });
+    draw();
+  };
+  im.src = src;
+}
 function resizeImage(file, maxW) {
   return new Promise(function (res, rej) {
     var fr = new FileReader(); fr.onerror = rej;
@@ -1442,7 +1471,7 @@ function tabPromo() {
 function tabPengaturan() {
   var D = AD.S.delivery;
   var h = '<div class="set-sec"><h3>Profil toko</h3><div class="two-f">' + fld('Nama toko', 'storeName') + fld('Slogan', 'tagline') + '</div>' +
-    '<div class="field"><label>Logo toko</label><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><img src="' + esc(logoSm(AD.S)) + '" alt="" style="width:56px;height:56px;border-radius:14px"><input type="file" id="logo-file" accept="image/*"><span class="hint" id="logo-st">Kosongkan untuk memakai logo Rho Bubbles bawaan.</span></div>' + fld('atau link logo', 'logoUrl', { ph: 'https://...' }) + '</div>' +
+    '<div class="field"><label>Logo toko</label><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><img src="' + esc(logoSm(AD.S)) + '" alt="" style="width:56px;height:56px;border-radius:14px"><input type="file" id="logo-file" accept="image/*"><button class="btn btn-ghost btn-sm" data-a="logoAdjust">Atur posisi logo</button><span class="hint" id="logo-st">Kosongkan untuk memakai logo Rho Bubbles bawaan.</span></div>' + fld('atau link logo', 'logoUrl', { ph: 'https://...' }) + '</div>' +
     chk('Toko buka (terima pesanan)', 'storeOpen') + fld('Pesan saat toko tutup', 'closedMessage') + chk('Tampilkan fitur aduan', 'complaintEnabled') + '</div>';
   h += '<div class="set-sec"><h3>Kontak dan media sosial</h3><div class="two-f">' + fld('WhatsApp admin', 'whatsapp', { ph: '08xxxxxxxxxx' }) + fld('Email', 'email') + fld('Instagram (link atau @nama)', 'instagram') + fld('TikTok', 'tiktok') + fld('Facebook', 'facebook') + fld('YouTube (link)', 'youtube') + fld('Marketplace (link)', 'marketplace') + '</div></div>';
   h += '<div class="set-sec"><h3>Lokasi</h3>' + fld('Alamat toko', 'address') + fld('Jam buka', 'hours') + fld('Kode embed Google Maps', 'mapsEmbed', { area: true, hint: 'Google Maps → cari lokasi → Bagikan → Sematkan peta → Salin HTML, tempel di sini.' }) + fld('Link Google Maps (untuk tombol)', 'mapsLink') + '</div>';
@@ -1503,6 +1532,7 @@ function onAdminClick(e) {
   switch (a) {
     case 'login': { var pin = $('pin').value; el.disabled = true; API.post({ action: 'adminLogin', pin: pin }).then(function (r) { el.disabled = false; if (!r.ok) { $('login-err').textContent = r.error; return; } AD.token = r.token; AD.sheetUrl = r.sheetUrl || ''; try { sessionStorage.setItem('rho_tok', AD.token); sessionStorage.setItem('rho_sheet', AD.sheetUrl); } catch (x) {} loadAdmin(); }); break; }
     case 'logout': adminLogout(); break;
+    case 'logoAdjust': openLogoEditor(logoLg(AD.S)); break;
     case 'aRefresh': loadAdmin(); break;
     case 'tab': AD.tab = el.getAttribute('data-t'); renderAdmin(); break;
     case 'ofilter': AD.ofilter = el.getAttribute('data-s'); renderAdmin(); break;
@@ -1528,7 +1558,7 @@ function onAdminChange(e) {
   if (a === 'oStatus') { aCall('adminOrderStatus', { id: t.getAttribute('data-id'), status: t.value }).then(function (r) { if (r.ok) { toast('Status diperbarui'); loadAdmin(); } else { toast(r.error, true); loadAdmin(); } }); return; }
   if (a === 'onlyDone') { AD.onlyDone = t.checked; renderAdmin(); return; }
   if (t.id === 'pe-file' && t.files[0]) { uploadImage(t.files[0], function (u) { $('pe-image').value = u; AD.edit.image = u; $('pe-th').innerHTML = '<img src="' + esc(u) + '" alt="">'; }, $('pe-up')); return; }
-  if (t.id === 'logo-file' && t.files[0]) { uploadImage(t.files[0], function (u) { AD.S.logoUrl = u; markDirty(); renderAdmin(); }, $('logo-st')); return; }
+  if (t.id === 'logo-file' && t.files[0]) { var lf = new FileReader(); lf.onload = function () { openLogoEditor(lf.result); }; lf.readAsDataURL(t.files[0]); t.value = ''; return; }
 }
 function onAdminInput(e) {
   var t = e.target;
