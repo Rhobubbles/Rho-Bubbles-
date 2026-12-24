@@ -495,6 +495,18 @@ details.fold > :last-child { margin-bottom: 14px; }
 .klass dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; font-size: 13px; }
 .klass dt { color: var(--muted); }
 .klass dd { margin: 0; font-weight: 700; }
+/* cerita bahan dan testimoni */
+.jcard { flex-basis: min(70%, 230px); }
+.jcard p { font-size: 13px; }
+.jcard button { margin-top: auto; }
+.jnote { font-size: 12px; margin-top: 10px; text-align: center; }
+.testis { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.testi { flex: 0 0 min(80%, 280px); scroll-snap-align: start; margin: 0; padding: 14px; border-radius: 18px; background: var(--surface-2); display: flex; flex-direction: column; gap: 8px; }
+.testi blockquote { margin: 0; font-size: 14px; }
+.testi figcaption { margin-top: auto; font-weight: 700; font-size: 12.5px; }
+.testi-empty { text-align: center; max-width: 46ch; margin: 0 auto; }
+.testi-act { text-align: center; margin-top: 12px; }
+.testi-act .btn { border-color: #1a1f5c; }
 
 </style>
 <div id="demo-bar" class="demo-bar" hidden></div>
@@ -507,7 +519,7 @@ var CONFIG = { apiUrl: "https://ahhqjcbuhylrnogspcug.supabase.co/functions/v1/ap
 (function () {
 'use strict';
 /* ===== Data bawaan (satu sumber untuk Code.gs dan halaman ini) ===== */
-var DEFAULT_S = {"storeName": "Rho Bubbles", "tagline": "Bersih, Sehat, Alami", "logoUrl": "", "announceBadge": "Handmade", "announceText": "Sabun & perawatan berbahan alami, dibuat dengan cold process.", "heroSlides": [{"badge": "Handmade cold process", "title": "Bersih, Sehat, Alami", "desc": "Sabun & perawatan handmade berbahan alami. Halal ID61110038782390126 · Vegan · 100% Alami.", "cta": "Belanja sekarang", "emoji": "🫧"}], "keywords": "Tamanu, Kopi, Charcoal, Lip, Balm", "categories": [{"name": "Sabun Batang", "emoji": "🧼"}, {"name": "Lipcare", "emoji": "💄"}, {"name": "Skincare", "emoji": "🌼"}], "flashTitle": "FLASH SALE", "flashNote": "Kuota terbatas.", "about": "Rho Bubbles membuat sabun dan perawatan handmade berbahan alami dengan cara cold process.", "values": [{"icon": "🫧", "title": "Cold process", "text": "Sabun dibuat tanpa pemanasan tinggi."}, {"icon": "🌿", "title": "Bahan alami", "text": "Tamanu, kopi, madu, temulawak, binahong, rosehip, dan jojoba."}, {"icon": "✅", "title": "Halal", "text": "ID61110038782390126"}], "whatsapp": "08973124735", "email": "Rho.bubbles1@gmail.com", "instagram": "", "facebook": "", "tiktok": "", "youtube": "", "marketplace": "", "address": "Jl. Parit Wak Gatak Hilir, Komplek Skyland", "hours": "Jam buka belum diisi", "mapsEmbed": "", "mapsLink": "", "storeOpen": true, "closedMessage": "Toko sedang tutup sementara.", "complaintEnabled": true, "delivery": {"pickup": {"enabled": true, "label": "Ambil sendiri", "address": "Jl. Parit Wak Gatak Hilir, Komplek Skyland", "mapsLink": "", "hours": "sesuai janji", "note": "Tunjukkan nomor pesanan saat mengambil."}, "courier": {"enabled": true, "label": "Dikirim kurir", "note": "Ongkir dikonfirmasi admin lewat WhatsApp.", "options": [{"name": "Kurir pilihan admin", "fee": 0}]}, "scheduled": {"enabled": false, "label": "Kurir toko", "note": "", "freeFrom": 0, "daysAhead": 3, "zones": [{"name": "Dalam kota", "fee": 0}], "slots": [{"name": "Siang", "time": "13.00 - 16.00 WIB", "daysBefore": 1, "cutoffHour": 20, "capacity": 0}]}}, "payment": {"methods": [{"name": "Transfer bank", "detail": "Nomor rekening dikirim lewat WhatsApp."}, {"name": "COD (bayar tunai)", "detail": "Bayar saat barang diterima atau diambil."}]}, "vouchers": [], "tebus": {"enabled": false, "min": 0, "items": []}, "finance": {"courierCost": 0, "workDays": 26, "targetMargin": 25, "opex": []}, "skinTitle": "Bagaimana kondisi kulitmu?", "skin": [{"name": "Kering", "productId": "P04", "note": ""}, {"name": "Berminyak", "productId": "P03", "note": ""}, {"name": "Sensitif", "productId": "P01", "note": ""}, {"name": "Kusam", "productId": "P02", "note": ""}], "jurnalTitle": "Kenali bahan yang menyentuh kulitmu", "jurnal": [{"name": "Tamanu", "story": "", "productId": "P01"}, {"name": "Temulawak", "story": "", "productId": "P05"}, {"name": "Binahong", "story": "", "productId": "P06"}, {"name": "Rosehip", "story": "", "productId": "P09"}], "workshop": {"enabled": true, "title": "Belajar meracik sabun alami", "desc": "", "classes": [{"name": "Kelas meracik sabun", "date": "", "place": "", "price": "", "note": ""}]}, "classTitle": "Kelas workshop", "classes": [{"name": "Kelas Meracik Sabun", "desc": "Belajar membuat sabun handmade.", "schedule": "", "price": "", "seats": ""}, {"name": "Kelas Basic Skincare", "desc": "Belajar dasar-dasar perawatan kulit.", "schedule": "", "price": "", "seats": ""}]};
+var DEFAULT_S = {"storeName": "Rho Bubbles", "tagline": "Bersih, Sehat, Alami", "logoUrl": "", "announceBadge": "Handmade", "announceText": "Sabun & perawatan berbahan alami, dibuat dengan cold process.", "heroSlides": [{"badge": "Handmade cold process", "title": "Bersih, Sehat, Alami", "desc": "Sabun & perawatan handmade berbahan alami. Halal ID61110038782390126 · Vegan · 100% Alami.", "cta": "Belanja sekarang", "emoji": "🫧"}], "keywords": "Tamanu, Kopi, Charcoal, Lip, Balm", "categories": [{"name": "Sabun Batang", "emoji": "🧼"}, {"name": "Lipcare", "emoji": "💄"}, {"name": "Skincare", "emoji": "🌼"}], "flashTitle": "FLASH SALE", "flashNote": "Kuota terbatas.", "about": "Rho Bubbles membuat sabun dan perawatan handmade berbahan alami dengan cara cold process.", "values": [{"icon": "🫧", "title": "Cold process", "text": "Sabun dibuat tanpa pemanasan tinggi."}, {"icon": "🌿", "title": "Bahan alami", "text": "Tamanu, kopi, madu, temulawak, binahong, rosehip, dan jojoba."}, {"icon": "✅", "title": "Halal", "text": "ID61110038782390126"}], "whatsapp": "08973124735", "email": "Rho.bubbles1@gmail.com", "instagram": "", "facebook": "", "tiktok": "", "youtube": "", "marketplace": "", "address": "Jl. Parit Wak Gatak Hilir, Komplek Skyland", "hours": "Jam buka belum diisi", "mapsEmbed": "", "mapsLink": "", "storeOpen": true, "closedMessage": "Toko sedang tutup sementara.", "complaintEnabled": true, "delivery": {"pickup": {"enabled": true, "label": "Ambil sendiri", "address": "Jl. Parit Wak Gatak Hilir, Komplek Skyland", "mapsLink": "", "hours": "sesuai janji", "note": "Tunjukkan nomor pesanan saat mengambil."}, "courier": {"enabled": true, "label": "Dikirim kurir", "note": "Ongkir dikonfirmasi admin lewat WhatsApp.", "options": [{"name": "Kurir pilihan admin", "fee": 0}]}, "scheduled": {"enabled": false, "label": "Kurir toko", "note": "", "freeFrom": 0, "daysAhead": 3, "zones": [{"name": "Dalam kota", "fee": 0}], "slots": [{"name": "Siang", "time": "13.00 - 16.00 WIB", "daysBefore": 1, "cutoffHour": 20, "capacity": 0}]}}, "payment": {"methods": [{"name": "Transfer bank", "detail": "Nomor rekening dikirim lewat WhatsApp."}, {"name": "COD (bayar tunai)", "detail": "Bayar saat barang diterima atau diambil."}]}, "vouchers": [], "tebus": {"enabled": false, "min": 0, "items": []}, "finance": {"courierCost": 0, "workDays": 26, "targetMargin": 25, "opex": []}, "skinTitle": "Bagaimana kondisi kulitmu?", "skin": [{"name": "Kering", "productId": "P04", "note": ""}, {"name": "Berminyak", "productId": "P03", "note": ""}, {"name": "Sensitif", "productId": "P01", "note": ""}, {"name": "Kusam", "productId": "P02", "note": ""}], "jurnalTitle": "Kenali bahan yang menyentuh kulitmu", "jurnal": [{"name": "Tamanu", "story": "Minyak dari biji pohon nyamplung, dipakai turun-temurun untuk merawat kulit dan membantu menjaga kelembapannya. Jika alergi kacang pohon, sebaiknya konsultasi dulu.", "productId": "P01"}, {"name": "Temulawak", "story": "Rimpang asli Indonesia yang mengandung kurkumin dan xanthorrhizol, senyawa yang diteliti bersifat antioksidan dan antibakteri.", "productId": "P05"}, {"name": "Binahong", "story": "Daun yang lama dikenal dalam pengobatan tradisional. Mengandung flavonoid dan saponin yang bersifat antioksidan.", "productId": "P06"}, {"name": "Rosehip", "story": "Berasal dari buah mawar liar. Minyak bijinya kaya asam lemak yang membantu menjaga kelembapan kulit.", "productId": "P09"}], "workshop": {"enabled": true, "title": "Belajar meracik sabun alami", "desc": "", "classes": [{"name": "Kelas meracik sabun", "date": "", "place": "", "price": "", "note": ""}]}, "classTitle": "Kelas workshop", "classes": [{"name": "Kelas Meracik Sabun", "desc": "Belajar membuat sabun handmade.", "schedule": "", "price": "", "seats": ""}, {"name": "Kelas Basic Skincare", "desc": "Belajar dasar-dasar perawatan kulit.", "schedule": "", "price": "", "seats": ""}], "testiTitle": "Cerita pelanggan", "testimonials": []};
 var SEED = [{"id": "P01", "name": "Sabun Natural Tamanu", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🧽", "badge": "", "desc": "Cold process, ±115 gr. Dengan minyak tamanu.", "prep": "", "packs": "", "stock": null, "flash": null, "size": "±115 gr"}, {"id": "P02", "name": "Sabun Natural Kopi", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "☕", "badge": "", "desc": "Cold process, ±115 gr. Eksfoliasi lembut kopi.", "prep": "", "packs": "", "stock": null, "flash": null, "size": "±115 gr"}, {"id": "P03", "name": "Sabun Natural Charcoal", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🖤", "badge": "", "desc": "Cold process, ±115 gr. Arang aktif.", "prep": "", "packs": "", "stock": null, "flash": null, "size": "±115 gr"}, {"id": "P04", "name": "Sabun Natural Honey Oat", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🍯", "badge": "", "desc": "Cold process, ±115 gr. Madu & oat.", "prep": "", "packs": "", "stock": 8, "flash": null, "size": "±115 gr"}, {"id": "P05", "name": "Sabun Natural Temulawak", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🌿", "badge": "", "desc": "Cold process, ±115 gr. Temulawak, VCO & EVOO.", "prep": "", "packs": "", "stock": 2, "flash": null, "size": "±115 gr"}, {"id": "P06", "name": "Sabun Natural Binahong", "cat": "Sabun Batang", "price": 20000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🍃", "badge": "", "desc": "Cold process, ±115 gr. Binahong, VCO & EVOO.", "prep": "", "packs": "", "stock": 2, "flash": null, "size": "±115 gr"}, {"id": "P07", "name": "Bubble Color Lip&Chic – Red", "cat": "Lipcare", "price": 30000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "💄", "badge": "", "desc": "Lip color dengan rosehip & jojoba.", "prep": "", "packs": "", "stock": 14, "flash": null, "size": ""}, {"id": "P08", "name": "Bubble Color Lip&Chic – Orange", "cat": "Lipcare", "price": 30000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🧡", "badge": "", "desc": "Lip color dengan rosehip & jojoba.", "prep": "", "packs": "", "stock": 18, "flash": null, "size": ""}, {"id": "P09", "name": "Bubble LipCare", "cat": "Lipcare", "price": 25000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "💧", "badge": "", "desc": "Pelembab bibir dengan rosehip.", "prep": "", "packs": "", "stock": 3, "flash": null, "size": ""}, {"id": "P10", "name": "Skincare Balm", "cat": "Skincare", "price": 60000, "oldPrice": 0, "hpp": 0, "kemas": 0, "emoji": "🌼", "badge": "", "desc": "Balm multifungsi: calendula, rosehip, jojoba.", "prep": "", "packs": "", "stock": 1, "flash": null, "size": ""}];
 var LOGO_SM = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIgZmlsbD0iI2IzZDRmYyIvPjxwYXRoIGQ9Ik0wIDUwYTUwIDUwIDAgMCAxIDEwMCAwcS01MC0yNC0xMDAgMCIgZmlsbD0iIzFhMWY1YyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ij48Y2lyY2xlIGN4PSI0MiIgY3k9IjYwIiByPSIxMyIvPjxjaXJjbGUgY3g9IjY2IiBjeT0iNzIiIHI9IjgiLz48Y2lyY2xlIGN4PSI2NiIgY3k9IjUwIiByPSI1Ii8+PC9nPjwvc3ZnPg==";
 var LOGO_LG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIgZmlsbD0iI2IzZDRmYyIvPjxwYXRoIGQ9Ik0wIDUwYTUwIDUwIDAgMCAxIDEwMCAwcS01MC0yNC0xMDAgMCIgZmlsbD0iIzFhMWY1YyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ij48Y2lyY2xlIGN4PSI0MiIgY3k9IjYwIiByPSIxMyIvPjxjaXJjbGUgY3g9IjY2IiBjeT0iNzIiIHI9IjgiLz48Y2lyY2xlIGN4PSI2NiIgY3k9IjUwIiByPSI1Ii8+PC9nPjwvc3ZnPg==";
@@ -801,6 +813,22 @@ var Demo = (function () {
   return { handle: handle };
 })();
 
+/* lengkapi pengaturan lama: cerita bahan yang kosong dan data kelas versi sebelumnya */
+function fixS(S) {
+  var key = function (s) { return String(s || '').toLowerCase().replace(/kelas/g, '').trim(); };
+  (S.jurnal || []).forEach(function (j) {
+    (DEFAULT_S.jurnal || []).forEach(function (d) { if (!j.story && key(j.name) === key(d.name)) j.story = d.story; });
+  });
+  var old = (S.workshop && S.workshop.classes) || [];
+  (S.classes || []).forEach(function (x) {
+    old.forEach(function (o) {
+      if (key(o.name) !== key(x.name)) return;
+      x.schedule = x.schedule || o.date || ''; x.price = x.price || o.price || ''; x.place = x.place || o.place || '';
+    });
+  });
+  return S;
+}
+
 /* ===== Etalase toko (gaya Shopee) ===== */
 var St = {
   S: clone(DEFAULT_S), products: [], usage: {}, cart: lsGet('rho_cart', []), cat: 'Semua', q: '', sort: 'rel',
@@ -845,7 +873,7 @@ function loadStore() {
   return API.get({ action: 'public' }).then(function (r) {
     if (!r || !r.ok) { $('view-store').innerHTML = '<div class="wrap" style="padding:60px 0;text-align:center"><h2>Toko belum bisa dimuat</h2><p class="muted" style="margin:8px 0 16px">' + esc((r && r.error) || 'Coba lagi sebentar.') + '</p><button class="btn btn-primary" data-a="reload">Muat ulang</button></div>'; return; }
     if (r.now) NOW_OFF = r.now - Date.now();
-    St.S = Object.assign(clone(DEFAULT_S), r.settings);
+    St.S = fixS(Object.assign(clone(DEFAULT_S), r.settings));
     St.products = r.products; St.usage = r.usage || {};
     St.cart = St.cart.filter(function (l) { return prodById(l.id); }); saveCart();
     renderStore();
@@ -871,7 +899,7 @@ function renderStore() {
   h += '<header class="site-header"><div class="wrap hd"><a class="brand" href="#" data-a="top"><img src="' + esc(logoSm(S)) + '" alt="Logo ' + esc(S.storeName) + '"><span><b>' + esc(S.storeName) + '</b><small>' + esc(S.tagline) + '</small></span></a>' +
     '<div class="searchbox"><div class="sb-row"><input id="q" type="search" placeholder="Cari sabun, lipcare, skincare..." value="' + esc(St.q) + '" aria-label="Cari produk"><button data-a="search">Cari</button></div>' +
     (kws.length ? '<div class="kw"><b>Populer:</b>' + kws.map(function (k) { return '<button data-a="kw" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') + '</div>' +
-    '<div class="hd-acts">' + (workshopList().length ? '<button class="hd-btn hide-m" data-a="workshopGo"><span class="ic">🎓</span>Kelas</button>' : '') + ((S.vouchers || []).length ? '<button class="hd-btn hide-m" data-a="vouchers"><span class="ic">🎟️</span>Voucher</button>' : '') + '<button class="hd-btn hide-m" data-a="kelasGo"><span class="ic">🎓</span>Kelas</button><button class="hd-btn hide-m" data-a="track"><span class="ic">📦</span>Pesanan</button>' +
+    '<div class="hd-acts">' + ((S.vouchers || []).length ? '<button class="hd-btn hide-m" data-a="vouchers"><span class="ic">🎟️</span>Voucher</button>' : '') + '<button class="hd-btn hide-m" data-a="kelasGo"><span class="ic">🎓</span>Kelas</button><button class="hd-btn hide-m" data-a="track"><span class="ic">📦</span>Pesanan</button>' +
     '<a class="hd-btn admin-btn" href="#admin" aria-label="Masuk admin" title="Masuk admin"><span class="ic">🔐</span>Admin</a>' +
     '<button class="hd-btn cart-btn" data-a="cart" aria-label="Buka keranjang"><span class="ic">🛒</span><span class="label">Keranjang</span><span class="badge-n" id="cart-n"></span></button></div></div></header>';
   h += '<main>';
@@ -883,7 +911,7 @@ function renderStore() {
     [['rel', 'Terkait'], ['best', 'Terlaris'], ['low', 'Termurah'], ['high', 'Termahal']].map(function (s) { return '<button class="sort" data-a="sort" data-s="' + s[0] + '" aria-pressed="' + (St.sort === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div></div><div class="count muted" id="count"></div><div class="grid" id="grid"></div></section>';
   h += classSection();
   h += jurnalSection();
-  h += workshopSection();
+  h += testiSection();
   h += '<section class="wrap sec"><div class="sec-h"><h2>Kenapa belanja di ' + esc(S.storeName) + '</h2></div><p class="muted" style="margin-bottom:14px;max-width:70ch">' + esc(S.about) + '</p><div class="vals">' + (S.values || []).map(function (x) { return '<div class="val"><div class="vi">' + esc(x.icon) + '</div><div><b>' + esc(x.title) + '</b><span>' + esc(x.text) + '</span></div></div>'; }).join('') + '</div></section>';
   h += deliverySection();
   h += locationSection();
@@ -893,7 +921,7 @@ function renderStore() {
     '<div><h4>Hubungi kami</h4><ul>' + (wa ? '<li><a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ' + esc(S.whatsapp) + '</a></li>' : '') + (S.email ? '<li><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a></li>' : '') + '<li>' + esc(S.address) + '</li><li>' + esc(S.hours) + '</li></ul></div>' +
     '<div><h4>Ikuti kami</h4><div class="social">' + (soc.length ? soc.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + x[0] + '</a>'; }).join('') : '<span class="muted">Segera hadir</span>') + '</div><p style="margin-top:16px"><a class="admin-link" href="#admin">🔐 Login Admin</a></p></div></div></footer>';
   h += '<div class="scrim" data-a="closeall"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Keranjang belanja" aria-modal="true"></aside>';
-  h += '<nav class="bnav" aria-label="Menu bawah"><a href="#top" data-a="top"><span class="ic">🏠</span>Beranda</a><button data-a="catalogGo"><span class="ic">🗂️</span>Katalog</button>' + (workshopList().length ? '<button data-a="workshopGo"><span class="ic">🎓</span>Kelas</button>' : '') + ((S.vouchers || []).length ? '<button data-a="vouchers"><span class="ic">🎟️</span>Voucher</button>' : '') + '<button data-a="kelasGo"><span class="ic">🎓</span>Kelas</button><button data-a="track"><span class="ic">📦</span>Pesanan</button><button data-a="cart"><span class="ic">🛒</span>Keranjang<span class="badge-n" id="cart-n2"></span></button></nav>';
+  h += '<nav class="bnav" aria-label="Menu bawah"><a href="#top" data-a="top"><span class="ic">🏠</span>Beranda</a><button data-a="catalogGo"><span class="ic">🗂️</span>Katalog</button>' + ((S.vouchers || []).length ? '<button data-a="vouchers"><span class="ic">🎟️</span>Voucher</button>' : '') + '<button data-a="kelasGo"><span class="ic">🎓</span>Kelas</button><button data-a="track"><span class="ic">📦</span>Pesanan</button><button data-a="cart"><span class="ic">🛒</span>Keranjang<span class="badge-n" id="cart-n2"></span></button></nav>';
   v.innerHTML = h;
   foldInfo(v); renderSkin(); renderFlash(); renderGrid(); renderBadge(); renderDrawer();
   startTimers();
@@ -909,21 +937,6 @@ function foldInfo(v) {
     while (s.firstChild) d.appendChild(s.firstChild);
     s.parentNode.replaceChild(d, s);
   });
-}
-
-/* ----- kelas workshop: daftar lewat WhatsApp ----- */
-function workshopList() {
-  var w = St.S.workshop || {};
-  return w.enabled ? (w.classes || []).filter(function (c) { return c.name; }) : [];
-}
-function workshopSection() {
-  var w = St.S.workshop, list = workshopList(), wa = normWa(St.S.whatsapp);
-  if (!list.length) return '';
-  return '<section class="wrap sec workshop" id="workshop"><div class="finder-head"><span class="eyebrow">Kelas workshop</span><h2>' + esc(w.title) + '</h2>' + (w.desc ? '<p class="muted">' + esc(w.desc) + '</p>' : '') + '</div><div class="ws-grid">' + list.map(function (c) {
-    var msg = 'Halo ' + St.S.storeName + ', saya ingin ' + (c.date ? 'daftar' : 'tanya jadwal') + ' ' + c.name + (c.date ? ' (' + c.date + ')' : '') + '.\nNama: \nJumlah peserta: ';
-    var info = [['🗓️', c.date || 'Jadwal segera diumumkan'], ['📍', c.place], ['💳', c.price]].filter(function (x) { return x[1]; });
-    return '<article class="ws"><h3>' + esc(c.name) + '</h3><ul>' + info.map(function (x) { return '<li>' + x[0] + ' ' + esc(x[1]) + '</li>'; }).join('') + '</ul>' + (c.note ? '<p>' + esc(c.note) + '</p>' : '') + (wa ? '<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '">' + (c.date ? 'Daftar lewat WhatsApp' : 'Tanya jadwal') + '</a>' : '') + '</article>';
-  }).join('') + '</div></section>';
 }
 
 /* ----- pilih sesuai kondisi kulit ----- */
@@ -946,8 +959,16 @@ function classBody(list) {
   if (!(St.klass < list.length)) St.klass = 0;
   var x = list[St.klass], msg = 'Halo ' + S.storeName + ', saya ingin daftar ' + x.name + (x.schedule ? ' (' + x.schedule + ')' : '') + '.\nNama: ';
   return '<div class="klass-tabs">' + list.map(function (c, i) { return '<button data-a="klass" data-i="' + i + '" aria-pressed="' + (i === St.klass) + '">' + esc(c.name) + '</button>'; }).join('') + '</div>' +
-    (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + '<dl><dt>Jadwal</dt><dd>' + esc(x.schedule || 'Menyusul') + '</dd><dt>Biaya</dt><dd>' + esc(x.price || 'Tanyakan ke admin') + '</dd>' + (x.seats ? '<dt>Kuota</dt><dd>' + esc(x.seats) + '</dd>' : '') + '</dl>' +
+    (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + '<dl><dt>Jadwal</dt><dd>' + esc(x.schedule || 'Menyusul') + '</dd>' + (x.place ? '<dt>Tempat</dt><dd>' + esc(x.place) + '</dd>' : '') + '<dt>Biaya</dt><dd>' + esc(x.price || 'Tanyakan ke admin') + '</dd>' + (x.seats ? '<dt>Kuota</dt><dd>' + esc(x.seats) + '</dd>' : '') + '</dl>' +
     (wa ? '<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '">Daftar via WhatsApp</a>' : '');
+}
+function testiSection() {
+  var S = St.S, wa = normWa(S.whatsapp), list = (S.testimonials || []).filter(function (x) { return x.text; });
+  var msg = 'Halo ' + S.storeName + ', ini testimoni saya.\nNama: \nProduk/kelas: \nCerita: \n\nBoleh ditampilkan di toko (ya/tidak): ';
+  if (!list.length && !wa) return '';
+  return '<section class="wrap sec" id="testimoni"><div class="finder-head"><span class="eyebrow">Testimoni</span><h2>' + esc(S.testiTitle) + '</h2></div>' +
+    (list.length ? '<div class="testis">' + list.map(function (x) { return '<figure class="testi"><blockquote>' + esc(x.text) + '</blockquote>' + (x.name ? '<figcaption>' + esc(x.name) + (x.item ? ' · ' + esc(x.item) : '') + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>' : '<p class="muted testi-empty">Belum ada testimoni. Sudah pernah mencoba produk atau ikut kelas kami? Ceritakan pengalamanmu.</p>') +
+    (wa ? '<div class="testi-act"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '">Kirim testimoni</a></div>' : '') + '</section>';
 }
 function jurnalSection() {
   var list = (St.S.jurnal || []).filter(function (x) { return x.name; });
@@ -955,7 +976,7 @@ function jurnalSection() {
   return '<section class="wrap sec jurnal" id="jurnal"><div class="finder-head"><span class="eyebrow">Jurnal bahan alami</span><h2>' + esc(St.S.jurnalTitle) + '</h2></div><div class="jgrid">' + list.map(function (x) {
     var p = prodById(x.productId);
     return '<article class="jcard">' + (p ? artHtml(p) : '') + '<h3>' + esc(x.name) + '</h3>' + (x.story ? '<p>' + esc(x.story) + '</p>' : '') + (p ? '<button data-a="open" data-id="' + esc(p.id) + '">Ada di ' + esc(p.name) + ' →</button>' : '') + '</article>';
-  }).join('') + '</div></section>';
+  }).join('') + '</div><p class="muted jnote">Penjelasan tentang bahan, bukan klaim pengobatan. Reaksi tiap kulit berbeda, coba sedikit dulu.</p></section>';
 }
 
 function renderHero() {
@@ -1271,7 +1292,7 @@ function submitOrder() {
   });
 }
 function loadStoreQuiet() {
-  API.get({ action: 'public' }).then(function (r) { if (r && r.ok) { if (r.now) NOW_OFF = r.now - Date.now(); St.S = Object.assign(clone(DEFAULT_S), r.settings); St.products = r.products; St.usage = r.usage || {}; renderGrid(); renderFlash(); } });
+  API.get({ action: 'public' }).then(function (r) { if (r && r.ok) { if (r.now) NOW_OFF = r.now - Date.now(); St.S = fixS(Object.assign(clone(DEFAULT_S), r.settings)); St.products = r.products; St.usage = r.usage || {}; renderGrid(); renderFlash(); } });
 }
 
 function openCart(stage) {
@@ -1300,7 +1321,6 @@ function onStoreClick(e) {
     case 'top': e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
     case 'search': St.q = $('q').value; renderGrid(); scrollTo_('katalog'); break;
     case 'kw': St.q = el.getAttribute('data-k'); $('q').value = St.q; renderGrid(); scrollTo_('katalog'); break;
-    case 'workshopGo': scrollTo_('workshop'); break;
     case 'klass': St.klass = +el.getAttribute('data-i'); $('kelas-body').innerHTML = classBody((St.S.classes || []).filter(function (x) { return x.name; })); break;
     case 'kelasGo': scrollTo_('kelas'); break;
     case 'all': St.all = true; renderGrid(); break;
@@ -1361,7 +1381,7 @@ try { AD.token = sessionStorage.getItem('rho_tok') || ''; AD.sheetUrl = sessionS
 var TABS = [['pesanan', 'Pesanan'], ['produk', 'Produk'], ['keuangan', 'Keuangan'], ['promo', 'Promo & Tampilan'], ['pengaturan', 'Pengaturan'], ['aduan', 'Aduan'], ['data', 'Data & Backup']];
 var ROW_TPL = {
   heroSlides: { badge: '', title: '', desc: '', cta: 'Belanja sekarang', emoji: '🛒' }, categories: { name: '', emoji: '🛒' }, values: { icon: '⭐', title: '', text: '' },
-  'workshop.classes': { name: '', date: '', place: '', price: '', note: '' }, classes: { name: '', desc: '', schedule: '', price: '', seats: '' }, skin: { name: '', productId: '', note: '' }, jurnal: { name: '', story: '', productId: '' }, vouchers: { code: '', label: '', type: 'potongan', value: 0, min: 0, newOnly: false, maxUses: 0, active: true, desc: '' },
+  testimonials: { name: '', item: '', text: '' }, classes: { name: '', desc: '', schedule: '', place: '', price: '', seats: '' }, skin: { name: '', productId: '', note: '' }, jurnal: { name: '', story: '', productId: '' }, vouchers: { code: '', label: '', type: 'potongan', value: 0, min: 0, newOnly: false, maxUses: 0, active: true, desc: '' },
   items: { id: '', name: '', price: 0, normalPrice: 0, emoji: '🛒', hpp: 0 }, options: { name: '', fee: 0 }, zones: { name: '', fee: 8000 },
   slots: { name: '', time: '', daysBefore: 0, cutoffHour: 12, capacity: 30 }, methods: { name: '', detail: '' }, opex: { name: '', amount: 0 },
   materials: { name: '', buyPrice: 0, buyQty: 1000, useQty: 0, shrink: 0 }, extras: { name: '', kind: 'overhead', amount: 0 }
@@ -1386,7 +1406,7 @@ function loadAdmin() {
   return aCall('adminData').then(function (r) {
     AD.loading = false;
     if (!r || !r.ok) { if (AD.token) toast((r && r.error) || 'Gagal memuat data admin.', true); renderAdmin(); return; }
-    AD.data = r; AD.S = Object.assign(clone(DEFAULT_S), clone(r.settings)); AD.S.finance = Object.assign(clone(DEFAULT_S.finance), AD.S.finance || {}); AD.dirty = false;
+    AD.data = r; AD.S = fixS(Object.assign(clone(DEFAULT_S), clone(r.settings))); AD.S.finance = Object.assign(clone(DEFAULT_S.finance), AD.S.finance || {}); AD.dirty = false;
     if (r.now) NOW_OFF = r.now - Date.now();
     renderAdmin();
   });
@@ -1609,9 +1629,9 @@ function rowsEditor(path, cols) {
 function tabPromo() {
   var po = [['', '- pilih produk -']].concat(AD.data.products.map(function (p) { return [p.id, esc(p.name)]; }));
   var h = '<div class="set-sec"><h3>Pilihan sesuai kondisi kulit</h3>' + fld('Judul', 'skinTitle') + rowsEditor('skin', [{ k: 'name', l: 'Kondisi kulit' }, { k: 'productId', l: 'Produk', t: 's', o: po }, { k: 'note', l: 'Alasan / cara pakai' }]) + '</div>';
-  h += '<div class="set-sec"><h3>Kelas workshop</h3>' + fld('Judul', 'classTitle') + rowsEditor('classes', [{ k: 'name', l: 'Nama kelas' }, { k: 'desc', l: 'Deskripsi' }, { k: 'schedule', l: 'Jadwal (tanggal dan jam)' }, { k: 'price', l: 'Biaya' }, { k: 'seats', l: 'Kuota' }]) + '</div>';
+  h += '<div class="set-sec"><h3>Kelas workshop</h3>' + fld('Judul', 'classTitle') + rowsEditor('classes', [{ k: 'name', l: 'Nama kelas' }, { k: 'desc', l: 'Deskripsi' }, { k: 'schedule', l: 'Jadwal (tanggal dan jam)' }, { k: 'place', l: 'Tempat' }, { k: 'price', l: 'Biaya' }, { k: 'seats', l: 'Kuota' }]) + '</div>';
+  h += '<div class="set-sec"><h3>Testimoni</h3><p class="hint">Isi hanya dari pelanggan yang sudah mengizinkan ceritanya ditampilkan.</p>' + fld('Judul', 'testiTitle') + rowsEditor('testimonials', [{ k: 'name', l: 'Nama' }, { k: 'item', l: 'Produk / kelas' }, { k: 'text', l: 'Testimoni' }]) + '</div>';
   h += '<div class="set-sec"><h3>Jurnal bahan</h3>' + fld('Judul', 'jurnalTitle') + rowsEditor('jurnal', [{ k: 'name', l: 'Nama bahan' }, { k: 'story', l: 'Cerita bahan' }, { k: 'productId', l: 'Produk', t: 's', o: po }]) + '</div>';
-  h += '<div class="set-sec"><h3>Kelas workshop</h3>' + chk('Tampilkan kelas workshop', 'workshop.enabled') + fld('Judul', 'workshop.title') + fld('Keterangan singkat', 'workshop.desc', { area: true }) + rowsEditor('workshop.classes', [{ k: 'name', l: 'Nama kelas' }, { k: 'date', l: 'Jadwal' }, { k: 'place', l: 'Tempat' }, { k: 'price', l: 'Biaya' }, { k: 'note', l: 'Catatan' }]) + '</div>';
   h += '<div class="set-sec"><h3>Bar pengumuman</h3><div class="two-f">' + fld('Label kecil', 'announceBadge') + '</div>' + fld('Teks pengumuman', 'announceText', { area: true }) + '</div>';
   h += '<div class="set-sec"><h3>Pencarian populer dan kategori</h3>' + fld('Kata kunci populer (pisahkan koma)', 'keywords') + '<h4 style="margin-top:12px">Kategori</h4><p class="hint">Nama kategori harus sama dengan isian Kategori di produk.</p>' + rowsEditor('categories', [{ k: 'name', l: 'Nama kategori' }, { k: 'emoji', l: 'Emoji' }]) + '</div>';
   h += '<div class="set-sec"><h3>Flash sale</h3><div class="two-f">' + fld('Judul', 'flashTitle') + fld('Catatan', 'flashNote') + '</div><p class="hint">Harga, jam berakhir, dan kuota flash diatur per produk di tab Produk.</p></div>';
