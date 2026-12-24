@@ -483,21 +483,18 @@ details.fold > :last-child { margin-bottom: 14px; }
   .pick .btn { padding: 8px 12px; font-size: 13px; }
   .card p { display: none; }
 }
-/* kelas workshop */
-.ws-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; max-width: 760px; margin: 0 auto; }
-.ws { display: grid; gap: 8px; align-content: start; justify-items: start; padding: 16px; border-radius: 20px; background: var(--surface-2); }
-.ws h3 { font-size: 18px; }
-.ws ul { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
-#workshop, #katalog { scroll-margin-top: 140px; }
-/* kelas workshop */
-.classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.klass { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px; border: 1px solid #b3d4fc; border-radius: 18px; background: var(--surface-2); }
-.klass h3 { font-size: 17px; line-height: 1.3; }
-.klass p { font-size: 13px; }
-.klass dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 0; font-size: 12.5px; }
+/* kelas workshop: satu kartu, pilihan kelas di dalamnya */
+.klass { max-width: 620px; margin: 0 auto; padding: 16px; border: 1px solid #b3d4fc; border-radius: 22px; background: var(--surface-2); }
+.klass-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.klass-ic { flex: 0 0 46px; height: 46px; border-radius: 50%; background: #b3d4fc; display: grid; place-items: center; font-size: 24px; }
+.klass-head h2 { font-size: 21px; }
+#kelas-body { display: grid; gap: 10px; }
+.klass-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.klass-tabs button { padding: 9px 6px; border-radius: 999px; border: 1px solid #b3d4fc; background: var(--surface); font-weight: 700; font-size: 13px; }
+.klass-tabs button[aria-pressed="true"] { background: #1a1f5c; border-color: #1a1f5c; color: #fff; }
+.klass dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; font-size: 13px; }
 .klass dt { color: var(--muted); }
 .klass dd { margin: 0; font-weight: 700; }
-.klass .btn { margin-top: auto; padding: 9px 10px; font-size: 13px; text-align: center; }
 
 </style>
 <div id="demo-bar" class="demo-bar" hidden></div>
@@ -940,13 +937,17 @@ function renderSkin() {
     '<div class="pick">' + artHtml(p) + '<div class="pick-info"><span class="eyebrow">Pilihan untuk kulit ' + esc(cur.name.toLowerCase()) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' + (cur.note ? '<p>' + esc(cur.note) + '</p>' : '') + '<div class="pr">' + priceHtml(p) + '</div><div class="acts"><button class="btn btn-primary" data-a="' + (opts ? 'open' : 'add') + '" data-id="' + esc(p.id) + '"' + (out || !St.S.storeOpen ? ' disabled' : '') + '>' + (out ? 'Stok habis' : '+ Keranjang') + '</button><button class="btn btn-ghost" data-a="open" data-id="' + esc(p.id) + '">Detail</button></div><small class="muted">Saran awal. Reaksi tiap kulit bisa berbeda.</small></div></div>';
 }
 function classSection() {
-  var S = St.S, wa = normWa(S.whatsapp), list = (S.classes || []).filter(function (x) { return x.name; });
+  var list = (St.S.classes || []).filter(function (x) { return x.name; });
   if (!list.length) return '';
-  return '<section class="wrap sec" id="kelas"><div class="finder-head"><span class="eyebrow">Belajar bersama ' + esc(S.storeName) + '</span><h2>' + esc(S.classTitle) + '</h2></div><div class="classes">' + list.map(function (x) {
-    var msg = 'Halo ' + S.storeName + ', saya ingin daftar ' + x.name + (x.schedule ? ' (' + x.schedule + ')' : '') + '.\nNama: ';
-    return '<article class="klass"><h3>' + esc(x.name) + '</h3>' + (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + '<dl><dt>Jadwal</dt><dd>' + esc(x.schedule || 'Menyusul') + '</dd><dt>Biaya</dt><dd>' + esc(x.price || 'Tanyakan ke admin') + '</dd>' + (x.seats ? '<dt>Kuota</dt><dd>' + esc(x.seats) + '</dd>' : '') + '</dl>' +
-      (wa ? '<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '">Daftar via WhatsApp</a>' : '') + '</article>';
-  }).join('') + '</div></section>';
+  return '<section class="wrap sec" id="kelas"><div class="klass"><div class="klass-head"><span class="klass-ic" aria-hidden="true">🎓</span><div><span class="eyebrow">Belajar bersama ' + esc(St.S.storeName) + '</span><h2>' + esc(St.S.classTitle) + '</h2></div></div><div id="kelas-body">' + classBody(list) + '</div></div></section>';
+}
+function classBody(list) {
+  var S = St.S, wa = normWa(S.whatsapp);
+  if (!(St.klass < list.length)) St.klass = 0;
+  var x = list[St.klass], msg = 'Halo ' + S.storeName + ', saya ingin daftar ' + x.name + (x.schedule ? ' (' + x.schedule + ')' : '') + '.\nNama: ';
+  return '<div class="klass-tabs">' + list.map(function (c, i) { return '<button data-a="klass" data-i="' + i + '" aria-pressed="' + (i === St.klass) + '">' + esc(c.name) + '</button>'; }).join('') + '</div>' +
+    (x.desc ? '<p>' + esc(x.desc) + '</p>' : '') + '<dl><dt>Jadwal</dt><dd>' + esc(x.schedule || 'Menyusul') + '</dd><dt>Biaya</dt><dd>' + esc(x.price || 'Tanyakan ke admin') + '</dd>' + (x.seats ? '<dt>Kuota</dt><dd>' + esc(x.seats) + '</dd>' : '') + '</dl>' +
+    (wa ? '<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) + '">Daftar via WhatsApp</a>' : '');
 }
 function jurnalSection() {
   var list = (St.S.jurnal || []).filter(function (x) { return x.name; });
@@ -1300,6 +1301,7 @@ function onStoreClick(e) {
     case 'search': St.q = $('q').value; renderGrid(); scrollTo_('katalog'); break;
     case 'kw': St.q = el.getAttribute('data-k'); $('q').value = St.q; renderGrid(); scrollTo_('katalog'); break;
     case 'workshopGo': scrollTo_('workshop'); break;
+    case 'klass': St.klass = +el.getAttribute('data-i'); $('kelas-body').innerHTML = classBody((St.S.classes || []).filter(function (x) { return x.name; })); break;
     case 'kelasGo': scrollTo_('kelas'); break;
     case 'all': St.all = true; renderGrid(); break;
     case 'skin': St.skin = +el.getAttribute('data-i'); renderSkin(); break;
