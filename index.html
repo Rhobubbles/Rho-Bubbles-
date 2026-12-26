@@ -534,6 +534,8 @@ details.fold > :last-child { margin-bottom: 14px; }
 .ph-box input[type=range] { height: 28px; min-height: 0; padding: 0; margin: 0; }
 .ph-box input[type=color] { height: 34px; }
 .ph-box canvas { width: min(100%, 38vh); }
+/* foto selalu pas di dalam kotak, termasuk foto tegak */
+.art img, .gal .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 
 </style>
 <div id="demo-bar" class="demo-bar" hidden></div>
